@@ -77,7 +77,7 @@ export function CountyPopup({
           {countyEvents.map((event) => (
             <li key={event.id} className="event-card">
               <div className="event-card__meta">
-                <span>{formatEventDate(event.date)}</span>
+                <span>{formatEventDate(event.date, event.endDate)}</span>
                 <span>{eventTypeLabels[event.type]}</span>
               </div>
               <h3>{event.title}</h3>

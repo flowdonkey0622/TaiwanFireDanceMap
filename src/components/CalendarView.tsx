@@ -43,6 +43,20 @@ function toMonthKey(date: Date): string {
   return `${year}-${month}`;
 }
 
+function getEventDateKeys(event: FireDanceEvent): string[] {
+  const endDate = event.endDate ?? event.date;
+  const dateKeys: string[] = [];
+  const currentDate = new Date(`${event.date}T12:00:00`);
+  const lastDate = new Date(`${endDate}T12:00:00`);
+
+  while (currentDate <= lastDate) {
+    dateKeys.push(toDateKey(currentDate));
+    currentDate.setDate(currentDate.getDate() + 1);
+  }
+
+  return dateKeys;
+}
+
 function getDayLabel(date: Date, inMonth: boolean, monthIndex: number): string {
   if (date.getDate() === 1 || !inMonth) {
     const label = monthNames[date.getMonth()] ?? date.toLocaleString("en", { month: "short" });
@@ -77,7 +91,9 @@ export function CalendarView({ events }: CalendarViewProps) {
   const [activeMonthKey, setActiveMonthKey] = useState(todayMonthKey);
   const months = useMemo(() => {
     // 固定保留今日前後兩個月；範圍外若有活動，也納入月份切換清單。
-    const monthKeys = new Set(events.map((event) => event.date.slice(0, 7)));
+    const monthKeys = new Set(
+      events.flatMap((event) => getEventDateKeys(event).map((dateKey) => dateKey.slice(0, 7))),
+    );
     for (let offset = -2; offset <= 2; offset += 1) {
       monthKeys.add(toMonthKey(new Date(today.getFullYear(), today.getMonth() + offset, 1)));
     }
@@ -91,7 +107,9 @@ export function CalendarView({ events }: CalendarViewProps) {
   const eventsByDate = useMemo(
     () =>
       events.reduce<Record<string, FireDanceEvent[]>>((groups, event) => {
-        groups[event.date] = [...(groups[event.date] ?? []), event];
+        getEventDateKeys(event).forEach((dateKey) => {
+          groups[dateKey] = [...(groups[dateKey] ?? []), event];
+        });
         return groups;
       }, {}),
     [events],
@@ -198,7 +216,7 @@ export function CalendarView({ events }: CalendarViewProps) {
                   </span>
                   <div className="calendar-cell__events">
                     {dayEvents.map((event) => {
-                      const eventLabel = event.clubName ?? event.title;
+                      const eventLabel = event.calendarTitle ?? event.clubName ?? event.title;
 
                       return event.link ? (
                         <a

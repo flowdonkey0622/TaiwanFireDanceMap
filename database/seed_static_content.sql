@@ -8,6 +8,7 @@ create table if not exists public.events (
   slug text unique,
   title text not null,
   event_date date not null,
+  end_date date,
   county text not null,
   venue text not null default '',
   type text not null default 'performance',
@@ -24,6 +25,7 @@ alter table public.events
   add column if not exists slug text,
   add column if not exists title text not null default '',
   add column if not exists event_date date,
+  add column if not exists end_date date,
   add column if not exists county text not null default '',
   add column if not exists venue text not null default '',
   add column if not exists type text not null default 'performance',
@@ -66,6 +68,20 @@ create index if not exists events_status_event_date_idx
 
 create index if not exists events_county_event_date_idx
   on public.events (county, event_date);
+
+do $$
+begin
+  if not exists (
+    select 1
+    from pg_constraint
+    where conname = 'events_end_date_not_before_event_date'
+      and conrelid = 'public.events'::regclass
+  ) then
+    alter table public.events
+      add constraint events_end_date_not_before_event_date
+      check (end_date is null or end_date >= event_date);
+  end if;
+end $$;
 
 create table if not exists public.content_categories (
   id uuid primary key default gen_random_uuid(),

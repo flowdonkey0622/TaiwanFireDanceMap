@@ -21,6 +21,7 @@ export type ManagedEvent = FireDanceEvent & {
 export type EventInput = {
   title: string;
   eventDate: string;
+  endDate: string;
   county: string;
   venue: string;
   type: EventType;
@@ -37,6 +38,7 @@ type EventRow = {
   id: string;
   title: string;
   event_date: string;
+  end_date: string | null;
   county: string;
   venue: string;
   type: string;
@@ -103,12 +105,18 @@ function getInputExternalUrl(url: string, label: string): string {
   return safeUrl;
 }
 
-export function formatEventDate(date: string): string {
-  return new Intl.DateTimeFormat("zh-TW", {
+export function formatEventDate(date: string, endDate?: string | null): string {
+  const dateFormatter = new Intl.DateTimeFormat("zh-TW", {
     month: "long",
     day: "numeric",
     weekday: "short",
-  }).format(new Date(`${date}T12:00:00+08:00`));
+  });
+
+  const formattedStartDate = dateFormatter.format(new Date(`${date}T12:00:00+08:00`));
+
+  return endDate && endDate !== date
+    ? `${formattedStartDate}～${dateFormatter.format(new Date(`${endDate}T12:00:00+08:00`))}`
+    : formattedStartDate;
 }
 
 function getJoinedClubName(clubs: EventRow["clubs"]): string | null {
@@ -126,6 +134,7 @@ function toManagedEvent(row: EventRow): ManagedEvent {
     id: row.id,
     title: row.title,
     date: row.event_date,
+    endDate: row.end_date,
     county: row.county,
     venue: row.venue,
     type: isEventType(row.type) ? row.type : "performance",
@@ -150,9 +159,18 @@ function toEventRow(input: EventInput) {
     throw new Error("活動狀態不正確。");
   }
 
+  if (!input.eventDate) {
+    throw new Error("請填寫活動開始日期。");
+  }
+
+  if (input.endDate && input.endDate < input.eventDate) {
+    throw new Error("活動結束日期不得早於開始日期。");
+  }
+
   return {
     title: getTrimmedText(input.title, "活動名稱", 160),
     event_date: input.eventDate,
+    end_date: input.endDate || null,
     county: getTrimmedText(input.county, "縣市", 32),
     venue: getTrimmedText(input.venue, "地點", 160),
     type: input.type,
@@ -174,7 +192,7 @@ export async function getManagedEvents(): Promise<ManagedEvent[]> {
   const { data, error } = await supabase
     .from("events")
     .select(
-      "id, title, event_date, county, venue, type, summary, link, status, club_id, slug, calendar_title, calendar_tone, clubs(club_name)",
+      "id, title, event_date, end_date, county, venue, type, summary, link, status, club_id, slug, calendar_title, calendar_tone, clubs(club_name)",
     )
     .order("event_date", { ascending: true })
     .order("title", { ascending: true });
@@ -194,7 +212,7 @@ export async function getPublishedEvents(): Promise<FireDanceEvent[]> {
   const { data, error } = await supabase
     .from("events")
     .select(
-      "id, title, event_date, county, venue, type, summary, link, status, club_id, slug, calendar_title, calendar_tone, clubs(club_name)",
+      "id, title, event_date, end_date, county, venue, type, summary, link, status, club_id, slug, calendar_title, calendar_tone, clubs(club_name)",
     )
     .eq("status", "published")
     .order("event_date", { ascending: true })

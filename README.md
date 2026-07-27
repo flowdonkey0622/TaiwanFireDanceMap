@@ -208,6 +208,7 @@ public/
 - `slug`
 - `title`
 - `event_date`
+- `end_date`：選填；多日活動的結束日期（包含當日）
 - `county`
 - `venue`
 - `type`：`workshop`、`jam`、`performance`、`festival`

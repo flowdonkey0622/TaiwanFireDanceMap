@@ -44,6 +44,7 @@ const emptyClubForm: ClubInput = {
 const emptyEventForm: EventInput = {
   title: "",
   eventDate: "",
+  endDate: "",
   county: "臺北市",
   venue: "",
   type: "performance",
@@ -72,6 +73,7 @@ function toEventFormState(event: ManagedEvent): EventInput {
   return {
     title: event.title,
     eventDate: event.date,
+    endDate: event.endDate ?? "",
     county: event.county,
     venue: event.venue,
     type: event.type,
@@ -156,11 +158,11 @@ export function AdminApp() {
         }
 
         if (eventDateFilter === "active") {
-          return event.date >= todayDateKey;
+          return (event.endDate ?? event.date) >= todayDateKey;
         }
 
         if (eventDateFilter === "past") {
-          return event.date < todayDateKey;
+          return (event.endDate ?? event.date) < todayDateKey;
         }
 
         return true;
@@ -784,7 +786,7 @@ export function AdminApp() {
                     >
                       <span>{event.title}</span>
                       <small>
-                        {event.date} / {event.county} / {statusLabel(event.status)}
+                        {event.date}{event.endDate ? `～${event.endDate}` : ""} / {event.county} / {statusLabel(event.status)}
                       </small>
                     </button>
                   ))
@@ -808,7 +810,7 @@ export function AdminApp() {
                   />
                 </label>
                 <label>
-                  活動日期
+                  活動開始日期
                   <input
                     type="date"
                     value={eventFormState.eventDate}
@@ -816,6 +818,17 @@ export function AdminApp() {
                       setEventFormState({ ...eventFormState, eventDate: event.target.value })
                     }
                     required
+                  />
+                </label>
+                <label>
+                  活動結束日期（選填）
+                  <input
+                    type="date"
+                    min={eventFormState.eventDate || undefined}
+                    value={eventFormState.endDate}
+                    onChange={(event) =>
+                      setEventFormState({ ...eventFormState, endDate: event.target.value })
+                    }
                   />
                 </label>
                 <label>

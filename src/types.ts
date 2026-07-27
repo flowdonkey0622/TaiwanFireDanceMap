@@ -5,12 +5,14 @@ export type FireDanceEvent = {
   county: CountyName;
   title: string;
   date: string;
+  endDate?: string | null;
   venue: string;
   type: "workshop" | "jam" | "performance" | "festival";
   summary: string;
   link: string;
   clubId?: string | null;
   clubName?: string | null;
+  calendarTitle?: string | null;
   calendarTone?: string | null;
 };
 

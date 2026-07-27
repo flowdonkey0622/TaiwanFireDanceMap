@@ -21,11 +21,11 @@ function filterEventsByDate(
 
   return events.filter((event) => {
     if (eventDateFilter === "active") {
-      return event.date >= todayDateKey;
+      return (event.endDate ?? event.date) >= todayDateKey;
     }
 
     if (eventDateFilter === "past") {
-      return event.date < todayDateKey;
+      return (event.endDate ?? event.date) < todayDateKey;
     }
 
     return true;
