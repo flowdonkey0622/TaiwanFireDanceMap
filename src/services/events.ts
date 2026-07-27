@@ -1,5 +1,5 @@
 import { supabase } from "../lib/supabase";
-import type { FireDanceEvent } from "../types";
+import type { CalendarEventTone, FireDanceEvent } from "../types";
 
 export type EventStatus = "draft" | "published" | "archived";
 export type EventType = FireDanceEvent["type"];
@@ -9,6 +9,13 @@ export const eventTypeLabels: Record<EventType, string> = {
   jam: "交流 Jam",
   performance: "演出",
   festival: "節慶",
+};
+
+export const calendarToneLabels: Record<CalendarEventTone, string> = {
+  blue: "藍色",
+  red: "紅色",
+  orange: "橘色",
+  purple: "紫色",
 };
 
 export type ManagedEvent = FireDanceEvent & {

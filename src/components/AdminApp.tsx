@@ -18,6 +18,7 @@ import {
   createEvent,
   getManagedEvents,
   updateEvent,
+  calendarToneLabels,
   eventTypeLabels,
   type EventInput,
   type EventStatus,
@@ -920,7 +921,7 @@ export function AdminApp() {
                 </label>
                 <label>
                   日曆色調
-                  <input
+                  <select
                     value={eventFormState.calendarTone}
                     onChange={(event) =>
                       setEventFormState({
@@ -928,7 +929,14 @@ export function AdminApp() {
                         calendarTone: event.target.value,
                       })
                     }
-                  />
+                  >
+                    <option value="">預設藍色</option>
+                    {Object.entries(calendarToneLabels).map(([value, label]) => (
+                      <option value={value} key={value}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
                 </label>
                 <label>
                   狀態
