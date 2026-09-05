@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   onlineActivities as staticOnlineActivities,
   type OnlineActivity,
@@ -6,10 +6,51 @@ import {
 import { isSupabaseConfigured } from "../lib/supabase";
 import { getPublishedOnlineActivities } from "../services/onlineActivities";
 
+type OnlineActivityDateFilter = "active" | "all" | "past";
+
+function getActivityEndDate(period?: string): Date | null {
+  if (!period) {
+    return null;
+  }
+
+  const dates = Array.from(
+    period.matchAll(/(?:(\d{4})[/-])?(\d{1,2})[/-](\d{1,2})/g),
+  );
+  const endDate = dates.at(-1);
+
+  if (!endDate) {
+    return null;
+  }
+
+  const [, yearText, monthText, dayText] = endDate;
+  const year = yearText ? Number(yearText) : new Date().getFullYear();
+  const month = Number(monthText);
+  const day = Number(dayText);
+  const date = new Date(year, month - 1, day);
+
+  return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day
+    ? date
+    : null;
+}
+
+function isActivityExpired(activity: OnlineActivity): boolean {
+  const endDate = getActivityEndDate(activity.period);
+
+  if (!endDate) {
+    return false;
+  }
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return endDate < today;
+}
+
 export function OnlineActivities() {
   const [onlineActivities, setOnlineActivities] = useState<OnlineActivity[]>(
     staticOnlineActivities,
   );
+  const [dateFilter, setDateFilter] = useState<OnlineActivityDateFilter>("active");
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     let isMounted = true;
@@ -36,6 +77,26 @@ export function OnlineActivities() {
     };
   }, []);
 
+  const filteredActivities = useMemo(() => {
+    const normalizedSearchTerm = searchTerm.trim().toLocaleLowerCase();
+
+    return onlineActivities.filter((activity) => {
+      const isExpired = isActivityExpired(activity);
+      const matchesDateFilter =
+        dateFilter === "all" ||
+        (dateFilter === "past" ? isExpired : !isExpired);
+      const matchesSearch =
+        !normalizedSearchTerm ||
+        [activity.title, activity.description, activity.period]
+          .filter(Boolean)
+          .join(" ")
+          .toLocaleLowerCase()
+          .includes(normalizedSearchTerm);
+
+      return matchesDateFilter && matchesSearch;
+    });
+  }, [dateFilter, onlineActivities, searchTerm]);
+
   return (
     <section className="online-section" aria-labelledby="online-title">
       <div className="online-intro">
@@ -44,8 +105,33 @@ export function OnlineActivities() {
         <p>收錄不限定縣市的線上挑戰、影片招募與社群活動。</p>
       </div>
 
+      <div className="online-filters" aria-label="篩選網路活動">
+        <label>
+          顯示活動
+          <select
+            value={dateFilter}
+            onChange={(event) =>
+              setDateFilter(event.target.value as OnlineActivityDateFilter)
+            }
+          >
+            <option value="active">進行中與常設活動</option>
+            <option value="all">全部活動</option>
+            <option value="past">已結束活動</option>
+          </select>
+        </label>
+        <label>
+          搜尋活動
+          <input
+            type="search"
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+            placeholder="輸入活動名稱或關鍵字"
+          />
+        </label>
+      </div>
+
       <div className="online-grid">
-        {onlineActivities.map((activity) => (
+        {filteredActivities.map((activity) => (
           <article
             className={`online-card online-card--${activity.accent}`}
             key={activity.id}
@@ -81,6 +167,9 @@ export function OnlineActivities() {
           </article>
         ))}
       </div>
+      {filteredActivities.length === 0 ? (
+        <p className="empty-state">沒有符合篩選條件的網路活動。</p>
+      ) : null}
     </section>
   );
 }
