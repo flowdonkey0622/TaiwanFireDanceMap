@@ -1,4 +1,4 @@
-import { Children, useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { Children, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getWebArticleBySlug, type WebArticle } from "../data/webArticles";
@@ -75,6 +75,9 @@ function handleArticlesClick(event: MouseEvent<HTMLAnchorElement>) {
 export function ArticleDetailPage({ slug }: { slug: string }) {
   const [article, setArticle] = useState<WebArticle | null>(null);
   const [loadState, setLoadState] = useState<LoadState>("loading");
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const articleTitleRef = useRef<HTMLHeadingElement>(null);
+  const canShowBackToTop = slug === "body-tracing-framework" && loadState === "ready";
 
   useEffect(() => {
     let isMounted = true;
@@ -95,6 +98,20 @@ export function ArticleDetailPage({ slug }: { slug: string }) {
       isMounted = false;
     };
   }, [slug]);
+
+  useEffect(() => {
+    if (!canShowBackToTop) {
+      return;
+    }
+
+    function updateBackToTop() {
+      setShowBackToTop(window.scrollY > 400);
+    }
+
+    updateBackToTop();
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    return () => window.removeEventListener("scroll", updateBackToTop);
+  }, [canShowBackToTop]);
 
   if (loadState === "loading") {
     return (
@@ -131,6 +148,17 @@ export function ArticleDetailPage({ slug }: { slug: string }) {
     window.history.replaceState(null, "", `#${headingId}`);
   }
 
+  function scrollToTop() {
+    if (window.location.hash.startsWith("#article-heading-")) {
+      const { pathname, search } = window.location;
+      window.history.replaceState(window.history.state, "", pathname + search);
+    }
+
+    articleTitleRef.current?.focus({ preventScroll: true });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+
   function renderHeading(level: 2 | 3 | 4, children: ReactNode) {
     const headingText = getNodeText(children).trim();
     const heading = headings.find(
@@ -148,7 +176,9 @@ export function ArticleDetailPage({ slug }: { slug: string }) {
       </a>
       <div className="article-intro">
         <p className="eyebrow">Articles</p>
-        <h2>{article.title}</h2>
+        <h2 ref={articleTitleRef} tabIndex={canShowBackToTop ? -1 : undefined}>
+          {article.title}
+        </h2>
         <p>{article.description}</p>
       </div>
 
@@ -209,6 +239,25 @@ export function ArticleDetailPage({ slug }: { slug: string }) {
           </ReactMarkdown>
         </div>
       </div>
+      {canShowBackToTop && showBackToTop ? (
+        <button
+          type="button"
+          className="article-back-to-top"
+          aria-label="回到頁首"
+          onClick={scrollToTop}
+        >
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+            <path
+              d="M12 19V5m-6 6 6-6 6 6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      ) : null}
     </article>
   );
 }

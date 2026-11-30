@@ -1105,6 +1105,33 @@ a.calendar-event:focus-visible {
   color: #2f261a;
 }
 
+.article-back-to-top {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #6f4324;
+  border-radius: 50%;
+  background: #6f4324;
+  color: #fffaf2;
+  box-shadow: 0 4px 14px rgba(83, 45, 13, 0.24);
+  cursor: pointer;
+}
+
+.article-back-to-top:hover {
+  background: #4d3928;
+}
+
+.article-back-to-top:focus-visible {
+  outline: 2px solid #2f2518;
+  outline-offset: 3px;
+}
+
 .article-status {
   color: #6f4324;
   font-weight: 800;
