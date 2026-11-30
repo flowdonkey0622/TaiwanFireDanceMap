@@ -209,19 +209,6 @@ export function ArticleDetailPage({ slug }: { slug: string }) {
           </ReactMarkdown>
         </div>
       </div>
-
-      {article.originalUrl ? (
-        <div className="article-card__actions">
-          <a
-            className="article-card__secondary-link"
-            href={article.originalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            閱讀原文
-          </a>
-        </div>
-      ) : null}
     </article>
   );
 }

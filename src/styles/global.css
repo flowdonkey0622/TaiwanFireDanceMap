@@ -1112,11 +1112,16 @@ a.calendar-event:focus-visible {
 
 .article-detail__body {
   display: grid;
-  gap: 16px;
+  gap: 14px;
+  min-width: 0;
   max-width: 880px;
   color: #4d3928;
   font-size: 1.02rem;
   line-height: 1.85;
+}
+
+.article-detail__body :where(p, ul, ol, h2, h3, h4) {
+  margin: 0;
 }
 
 .article-detail__body h1,
@@ -1133,14 +1138,19 @@ a.calendar-event:focus-visible {
 }
 
 .article-detail__body h2 {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(60, 43, 26, 0.18);
   font-size: clamp(1.55rem, 3vw, 2.2rem);
 }
 
 .article-detail__body h3 {
+  margin-top: 10px;
   font-size: 1.25rem;
 }
 
 .article-detail__body h4 {
+  margin-top: 5px;
   font-size: 1.08rem;
 }
 
@@ -1183,6 +1193,37 @@ a.calendar-event:focus-visible {
 .article-detail__body img {
   max-width: 100%;
   border-radius: 8px;
+}
+
+.article-detail__body p:has(> img + br + em) {
+  margin-block: 8px;
+  text-align: center;
+}
+
+.article-detail__body p > img:has(+ br + em) {
+  max-width: min(94%, 740px);
+  vertical-align: bottom;
+}
+
+.article-detail__body img + br + em {
+  display: inline-block;
+  margin-top: 6px;
+  color: #63472f;
+  font-size: 0.9rem;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.article-detail__body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.article-detail__body :is(th, td) {
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(60, 43, 26, 0.18);
+  text-align: left;
 }
 
 .club-section {
@@ -1801,7 +1842,7 @@ a.calendar-event:focus-visible {
   }
 
   .article-detail__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .article-toc {
@@ -1812,9 +1853,7 @@ a.calendar-event:focus-visible {
 
   .article-toc__list {
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    max-height: none;
-    overflow: visible;
-    padding-right: 0;
+    max-height: 15rem;
   }
 
   .club-section {
@@ -2002,6 +2041,10 @@ a.calendar-event:focus-visible {
 
   .article-toc__list {
     grid-template-columns: 1fr;
+  }
+
+  .article-detail__body p > img:has(+ br + em) {
+    max-width: 100%;
   }
 
   .club-section {
