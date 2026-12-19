@@ -2088,3 +2088,41 @@ a.calendar-event:focus-visible {
     padding: 16px;
   }
 }
+
+
+/* 原生下拉選單保留鍵盤與觸控操作，箭頭與右框留出固定距離。 */
+@media (forced-colors: none) {
+  .app-shell select:not([multiple]), .admin-shell select:not([multiple]) {
+    appearance: none;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%2361391f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+  }
+}
+.admin-section-tabs, .admin-actions { flex-wrap: wrap; }
+.admin-card, .admin-form, .admin-form label, .admin-form :is(input,select,textarea),
+.admin-list, .admin-list-region, .admin-list-item { min-width: 0; overflow-wrap: anywhere; }
+.admin-layout { align-items: start; }
+.admin-editor { scroll-margin-top: 16px; }
+.admin-editor:focus { outline: none; }
+.admin-idle { padding: 20px; color: #69452b; background: #fff9ec; border-radius: 8px; }
+.admin-idle p { margin: 0; }
+.admin-actions .admin-secondary-button { background: #f2e6d5; color: #61391f; box-shadow: none; }
+.admin-actions .admin-secondary-button:last-child { margin-left: auto; }
+.admin-layout[aria-busy=true] .admin-form { pointer-events: none; }
+@media (max-width: 900px) {
+  .admin-header { grid-template-columns: minmax(0,1fr) auto; align-items: center; }
+  .admin-header h1 { font-size: clamp(1.4rem,5vw,2rem); }
+  .admin-layout { grid-template-columns: minmax(0,1fr); }
+  .admin-list { max-height: min(40vh,360px); }
+  .admin-idle { grid-row: 1; padding: 12px; }
+  .admin-section-tabs { display: grid; grid-template-columns: repeat(4,1fr); }
+  .admin-section-tabs button { padding-inline: 4px; }
+}
+@media (max-width: 480px) {
+  .admin-section-tabs { grid-template-columns: repeat(2,1fr); }
+  .admin-card__title { flex-wrap: wrap; }
+  .admin-card__title h2 { font-size: 1.15rem; }
+  .admin-actions button { padding-inline: 10px; }
+}

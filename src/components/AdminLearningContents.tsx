@@ -1,3 +1,4 @@
+import type { AdminEditor } from "../hooks/useAdminEditor";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { webArticles } from "../data/webArticles";
 import {
@@ -81,14 +82,14 @@ function toInput(formState: LearningContentFormState): LearningContentInput {
   };
 }
 
-export function AdminLearningContents() {
+export function AdminLearningContents({ editor }: { editor: AdminEditor }) {
   const [contents, setContents] = useState<ManagedLearningContent[]>([]);
   const [categories, setCategories] = useState<ContentCategory[]>([]);
   const [selectedContentId, setSelectedContentId] = useState<string | null>(null);
   const [formState, setFormState] = useState<LearningContentFormState>(
     emptyLearningContentForm,
   );
-  const [isSaving, setIsSaving] = useState(false);
+  const { isSaving, setIsSaving } = editor;
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -96,7 +97,6 @@ export function AdminLearningContents() {
     () => contents.find((content) => content.id === selectedContentId) ?? null,
     [contents, selectedContentId],
   );
-  const isCreatingContent = selectedContentId === null;
 
   useEffect(() => {
     loadLearningContents();
@@ -120,10 +120,7 @@ export function AdminLearningContents() {
   }
 
   function handleSelectContent(content: ManagedLearningContent) {
-    if (isCreatingContent) {
-      return;
-    }
-
+    if (!editor.begin()) return;
     setSelectedContentId(content.id);
     setFormState(toFormState(content));
     setMessage("");
@@ -131,18 +128,16 @@ export function AdminLearningContents() {
   }
 
   function handleNewContent() {
+    if (!editor.begin()) return;
     setSelectedContentId(null);
     setFormState(emptyLearningContentForm);
     setMessage("");
     setErrorMessage("");
   }
 
-  function handleCancelNewContent() {
-    const firstContent = contents[0] ?? null;
-    setSelectedContentId(firstContent?.id ?? null);
-    setFormState(firstContent ? toFormState(firstContent) : emptyLearningContentForm);
-    setMessage("");
-    setErrorMessage("");
+  function closeContent() {
+    editor.close();
+    setSelectedContentId(null);
   }
 
   async function handleSaveContent(event: FormEvent<HTMLFormElement>) {
@@ -161,7 +156,7 @@ export function AdminLearningContents() {
       }
 
       await loadLearningContents();
-      handleNewContent();
+      closeContent();
     } catch (error) {
       setErrorMessage(
         error instanceof Error ? error.message : "教學與文章資料儲存失敗。",
@@ -172,7 +167,7 @@ export function AdminLearningContents() {
   }
 
   async function handleArchiveContent() {
-    if (!selectedContentId) {
+    if (!selectedContentId || !window.confirm("確定封存這筆資料？封存後將停止公開顯示。")) {
       return;
     }
 
@@ -183,7 +178,7 @@ export function AdminLearningContents() {
     try {
       await archiveLearningContent(selectedContentId);
       await loadLearningContents();
-      handleNewContent();
+      closeContent();
       setMessage("教學與文章資料已封存。");
     } catch (error) {
       setErrorMessage(
@@ -208,7 +203,7 @@ export function AdminLearningContents() {
       <section className="admin-card">
         <div className="admin-card__title">
           <h2>教學與文章列表</h2>
-          <button type="button" onClick={handleNewContent} disabled={isCreatingContent}>
+          <button type="button" onClick={handleNewContent} disabled={isSaving}>
             新增內容
           </button>
         </div>
@@ -223,7 +218,7 @@ export function AdminLearningContents() {
               type="button"
               key={content.id}
               onClick={() => handleSelectContent(content)}
-              disabled={isCreatingContent}
+              disabled={isSaving}
             >
               <span>{content.title}</span>
               <small>
@@ -234,9 +229,16 @@ export function AdminLearningContents() {
         </div>
       </section>
 
-      <section className="admin-card">
+      {!editor.open ? (
+        <div className="admin-idle" role="status">
+          {message && <p className="admin-success">{message}</p>}
+          {errorMessage && <p className="admin-error">{errorMessage}</p>}
+          {!message && !errorMessage && "選擇一筆資料進行編輯，或點選新增。"}
+        </div>
+      ) : (
+      <section className="admin-card admin-editor" ref={editor.panel} tabIndex={-1} aria-label="編輯表單">
         <h2>{selectedContent ? "編輯內容" : "新增內容"}</h2>
-        <form className="admin-form" onSubmit={handleSaveContent}>
+        <form className="admin-form" inert={isSaving} onChange={editor.markDirty} onSubmit={handleSaveContent}>
           <label>
             類型
             <select
@@ -431,9 +433,7 @@ export function AdminLearningContents() {
             </select>
           </label>
 
-          {message ? <p className="admin-success">{message}</p> : null}
-          {errorMessage ? <p className="admin-error">{errorMessage}</p> : null}
-
+          {errorMessage && <p role="alert" className="admin-error">{errorMessage}</p>}
           <div className="admin-actions">
             <button type="submit" disabled={isSaving}>
               {isSaving ? "儲存中" : "儲存"}
@@ -447,19 +447,20 @@ export function AdminLearningContents() {
               >
                 封存
               </button>
-            ) : (
+            ) : null}
               <button
                 className="admin-secondary-button"
                 type="button"
-                onClick={handleCancelNewContent}
+                onClick={() => { if (editor.canLeave()) { closeContent(); setErrorMessage(""); } }}
                 disabled={isSaving}
               >
-                取消新增
-              </button>
-            )}
+                {selectedContentId ? "取消編輯" : "取消新增"}
+            </button>
           </div>
         </form>
       </section>
+      )}
     </>
   );
 }
+

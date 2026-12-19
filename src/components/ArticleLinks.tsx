@@ -45,7 +45,7 @@ export function ArticleLinks() {
 
       try {
         const nextArticles = await getPublishedArticleLinks();
-        if (isMounted && nextArticles.length > 0) {
+        if (isMounted) {
           setArticles(nextArticles);
         }
       } catch (error) {
@@ -71,6 +71,7 @@ export function ArticleLinks() {
       </div>
 
       <div className="article-grid">
+        {!articles.length && <p>目前沒有已發布的文章。</p>}
         {articles.map((article) => (
           <article
             className={`article-card article-card--${article.accent}`}
@@ -128,3 +129,4 @@ export function ArticleLinks() {
     </section>
   );
 }
+

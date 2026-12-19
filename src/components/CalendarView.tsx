@@ -7,12 +7,11 @@ type CalendarDay = {
   inMonth: boolean;
 };
 
-const weekdays = ["Mon. 一", "Tur. 二", "Wed. 三", "Thu. 四", "Fri. 五", "Sat. 六", "Sun. 日"];
+const weekdays = ["Mon. 一", "Tue. 二", "Wed. 三", "Thu. 四", "Fri. 五", "Sat. 六", "Sun. 日"];
 
-const monthNames: Record<number, string> = {
-  4: "May",
-  5: "June",
-};
+const monthNames = Array.from({ length: 12 }, (_, month) =>
+  new Date(2000, month, 1).toLocaleString("en", { month: "short" }),
+);
 
 // 固定產生 6 週格線，避免切換月份時月曆版面高度跳動。
 function getMonthDays(year: number, monthIndex: number): CalendarDay[] {
@@ -59,7 +58,7 @@ function getEventDateKeys(event: FireDanceEvent): string[] {
 
 function getDayLabel(date: Date, inMonth: boolean, monthIndex: number): string {
   if (date.getDate() === 1 || !inMonth) {
-    const label = monthNames[date.getMonth()] ?? date.toLocaleString("en", { month: "short" });
+    const label = monthNames[date.getMonth()];
     return `${label} ${date.getDate()}`;
   }
 
@@ -184,7 +183,7 @@ export function CalendarView({ events }: CalendarViewProps) {
 
           <div className="calendar-board__month">
             <span>{safeActiveMonth.year}.{String(safeActiveMonth.monthIndex + 1).padStart(2, "0")}</span>
-            <small>({monthNames[safeActiveMonth.monthIndex] ?? safeActiveMonth.monthIndex + 1})</small>
+            <small>({monthNames[safeActiveMonth.monthIndex]})</small>
           </div>
 
           <div className="calendar-weekdays" aria-hidden="true">

@@ -5,6 +5,8 @@
 .cinema button+button {margin-left:5px}
 .cinema button[aria-pressed=true] {background:#932f1c;color:white;border-color:#932f1c}
 .film-filters input {flex:1;min-width:190px}
+.film-filters select {min-width:0;width:100%}
+@media(min-width:951px){.film-filters select {width:auto}}
 .films {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
 .record {background:#fffcf6;border-radius:15px;box-shadow:0 5px 18px #55280012;overflow:hidden;border:1px solid #eedbc6;overflow-wrap:anywhere}
 .record a {display:block;color:inherit;text-decoration:none}
@@ -16,7 +18,7 @@
 .still i {top:50%;left:50%;transform:translate(-50%,-50%);font:20px/46px sans-serif;width:46px;text-align:center;border-radius:50%}
 .record a:hover i {background:#b53619}
 .record a:hover h3,.record details a:hover {color:#a32c13}
-.caption,.pending {padding:16px 18px}
+.caption {padding:16px 18px}
 .record h3 {margin:6px 0;font-size:20px}
 .record span,.cinema small {color:#735039;font-size:14px}
 .record details {padding:0 18px 10px;color:#92341b}

@@ -1,3 +1,4 @@
+import type { AdminEditor } from "../hooks/useAdminEditor";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import {
   archiveOnlineActivity,
@@ -51,13 +52,13 @@ function toFormState(activity: ManagedOnlineActivity): OnlineActivityInput {
   };
 }
 
-export function AdminOnlineActivities() {
+export function AdminOnlineActivities({ editor }: { editor: AdminEditor }) {
   const [activities, setActivities] = useState<ManagedOnlineActivity[]>([]);
   const [selectedActivityId, setSelectedActivityId] = useState<string | null>(null);
   const [formState, setFormState] = useState<OnlineActivityInput>(
     emptyOnlineActivityForm,
   );
-  const [isSaving, setIsSaving] = useState(false);
+  const { isSaving, setIsSaving } = editor;
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -65,7 +66,6 @@ export function AdminOnlineActivities() {
     () => activities.find((activity) => activity.id === selectedActivityId) ?? null,
     [activities, selectedActivityId],
   );
-  const isCreatingActivity = selectedActivityId === null;
 
   useEffect(() => {
     loadOnlineActivities();
@@ -85,10 +85,7 @@ export function AdminOnlineActivities() {
   }
 
   function handleSelectActivity(activity: ManagedOnlineActivity) {
-    if (isCreatingActivity) {
-      return;
-    }
-
+    if (!editor.begin()) return;
     setSelectedActivityId(activity.id);
     setFormState(toFormState(activity));
     setMessage("");
@@ -96,18 +93,16 @@ export function AdminOnlineActivities() {
   }
 
   function handleNewActivity() {
+    if (!editor.begin()) return;
     setSelectedActivityId(null);
     setFormState(emptyOnlineActivityForm);
     setMessage("");
     setErrorMessage("");
   }
 
-  function handleCancelNewActivity() {
-    const firstActivity = activities[0] ?? null;
-    setSelectedActivityId(firstActivity?.id ?? null);
-    setFormState(firstActivity ? toFormState(firstActivity) : emptyOnlineActivityForm);
-    setMessage("");
-    setErrorMessage("");
+  function closeActivity() {
+    editor.close();
+    setSelectedActivityId(null);
   }
 
   async function handleSaveActivity(event: FormEvent<HTMLFormElement>) {
@@ -126,7 +121,7 @@ export function AdminOnlineActivities() {
       }
 
       await loadOnlineActivities();
-      handleNewActivity();
+      closeActivity();
     } catch (error) {
       setErrorMessage(
         error instanceof Error ? error.message : "網路活動資料儲存失敗。",
@@ -137,7 +132,7 @@ export function AdminOnlineActivities() {
   }
 
   async function handleArchiveActivity() {
-    if (!selectedActivityId) {
+    if (!selectedActivityId || !window.confirm("確定封存這筆資料？封存後將停止公開顯示。")) {
       return;
     }
 
@@ -148,7 +143,7 @@ export function AdminOnlineActivities() {
     try {
       await archiveOnlineActivity(selectedActivityId);
       await loadOnlineActivities();
-      handleNewActivity();
+      closeActivity();
       setMessage("網路活動資料已封存。");
     } catch (error) {
       setErrorMessage(
@@ -167,7 +162,7 @@ export function AdminOnlineActivities() {
           <button
             type="button"
             onClick={handleNewActivity}
-            disabled={isCreatingActivity}
+            disabled={isSaving}
           >
             新增網路活動
           </button>
@@ -183,7 +178,7 @@ export function AdminOnlineActivities() {
               type="button"
               key={activity.id}
               onClick={() => handleSelectActivity(activity)}
-              disabled={isCreatingActivity}
+              disabled={isSaving}
             >
               <span>{activity.title}</span>
               <small>{statusLabel(activity.status)}</small>
@@ -192,9 +187,16 @@ export function AdminOnlineActivities() {
         </div>
       </section>
 
-      <section className="admin-card">
+      {!editor.open ? (
+        <div className="admin-idle" role="status">
+          {message && <p className="admin-success">{message}</p>}
+          {errorMessage && <p className="admin-error">{errorMessage}</p>}
+          {!message && !errorMessage && "選擇一筆資料進行編輯，或點選新增。"}
+        </div>
+      ) : (
+      <section className="admin-card admin-editor" ref={editor.panel} tabIndex={-1} aria-label="編輯表單">
         <h2>{selectedActivity ? "編輯網路活動" : "新增網路活動"}</h2>
-        <form className="admin-form" onSubmit={handleSaveActivity}>
+        <form className="admin-form" inert={isSaving} onChange={editor.markDirty} onSubmit={handleSaveActivity}>
           <label>
             標題
             <input
@@ -327,9 +329,7 @@ export function AdminOnlineActivities() {
             </select>
           </label>
 
-          {message ? <p className="admin-success">{message}</p> : null}
-          {errorMessage ? <p className="admin-error">{errorMessage}</p> : null}
-
+          {errorMessage && <p role="alert" className="admin-error">{errorMessage}</p>}
           <div className="admin-actions">
             <button type="submit" disabled={isSaving}>
               {isSaving ? "儲存中" : "儲存"}
@@ -343,19 +343,20 @@ export function AdminOnlineActivities() {
               >
                 封存
               </button>
-            ) : (
+            ) : null}
               <button
                 className="admin-secondary-button"
                 type="button"
-                onClick={handleCancelNewActivity}
+                onClick={() => { if (editor.canLeave()) { closeActivity(); setErrorMessage(""); } }}
                 disabled={isSaving}
               >
-                取消新增
-              </button>
-            )}
+                {selectedActivityId ? "取消編輯" : "取消新增"}
+            </button>
           </div>
         </form>
       </section>
+      )}
     </>
   );
 }
+

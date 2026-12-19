@@ -7,7 +7,7 @@ type TaiwanRegion = {
 export const taiwanRegions: TaiwanRegion[] = [
   {
     label: "北區",
-    counties: ["臺北市", "新北市", "桃園市", "新竹市", "新竹縣", "宜蘭縣"],
+    counties: ["臺北市", "新北市", "基隆市", "桃園市", "新竹市", "新竹縣", "宜蘭縣"],
   },
   {
     label: "中區",
@@ -33,3 +33,4 @@ export function getCountyOrder(county: string): number {
   const countyIndex = counties.indexOf(county);
   return countyIndex === -1 ? counties.length : countyIndex;
 }
+

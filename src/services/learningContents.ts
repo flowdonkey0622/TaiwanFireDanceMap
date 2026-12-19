@@ -1,3 +1,4 @@
+import type { TutorialPlaylist } from "../data/tutorialPlaylists";
 import { supabase } from "../lib/supabase";
 import type { ArticleLink } from "../data/articles";
 import { getWebArticleBySlug } from "../data/webArticles";
@@ -200,6 +201,11 @@ function toLearningContentRow(input: LearningContentInput) {
     throw new Error("內容狀態不正確。");
   }
 
+  if (input.contentType === "playlist" && input.status === "published"
+    && !/^[A-Za-z0-9_-]+$/.test(input.youtubePlaylistId.trim())) {
+    throw new Error("發布教學前請填寫 YouTube 播放清單 ID，請勿貼上整段網址。");
+  }
+
   const externalUrl = getInputExternalUrl(input.externalUrl, "外部連結");
   const originalUrl = getInputExternalUrl(input.originalUrl, "原文連結");
   const webArticleSlug = getTrimmedText(input.webArticleSlug, "網頁文章", 120);
@@ -356,4 +362,22 @@ export async function archiveLearningContent(id: string): Promise<void> {
   if (error) {
     throw error;
   }
+}
+
+
+export async function getPublishedTutorials(): Promise<TutorialPlaylist[]> {
+  if (!supabase) throw new Error("尚未設定 Supabase。");
+  const { data, error } = await supabase.from("learning_contents")
+    .select("id, title, summary, youtube_playlist_id, accent")
+    .eq("status", "published")
+    .eq("content_type", "playlist")
+    .order("sort_order")
+    .order("title");
+  if (error) throw error;
+  return (data ?? []).flatMap(row => {
+    const playlistId = row.youtube_playlist_id?.trim();
+    if (!playlistId || !/^[A-Za-z0-9_-]+$/.test(playlistId)) return [];
+    return [{ id: row.id, title: row.title, description: row.summary, playlistId,
+      accent: row.accent === "sky" || row.accent === "sun" ? row.accent : "ember" }];
+  });
 }

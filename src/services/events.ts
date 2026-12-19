@@ -126,6 +126,7 @@ export function formatEventDate(date: string, endDate?: string | null): string {
     month: "long",
     day: "numeric",
     weekday: "short",
+    timeZone: "Asia/Taipei",
   });
 
   const formattedStartDate = dateFormatter.format(new Date(`${date}T12:00:00+08:00`));

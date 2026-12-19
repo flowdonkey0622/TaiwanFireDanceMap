@@ -1,3 +1,4 @@
+import { useAdminEditor } from "../hooks/useAdminEditor";
 import { videoKinds, seasons, type Recording } from "../services/recordings";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
@@ -130,7 +131,8 @@ export function AdminApp() {
   const [eventStatusFilter, setEventStatusFilter] =
     useState<EventStatusFilter>("all");
   const [isLoading, setIsLoading] = useState(true);
-  const [isSaving, setIsSaving] = useState(false);
+  const editor = useAdminEditor();
+  const { isSaving, setIsSaving } = editor;
   const [message, setMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -143,8 +145,6 @@ export function AdminApp() {
     [events, selectedEventId],
   );
   // 新增模式下停用既有項目按鈕，避免尚未儲存的表單內容被覆蓋。
-  const isCreatingClub = selectedClubId === null;
-  const isCreatingEvent = selectedEventId === null;
   const clubsByRegion = useMemo(
     () =>
       taiwanRegions
@@ -225,6 +225,11 @@ export function AdminApp() {
   useEffect(() => {
     // 每個後台分頁只載入需要的資料；活動分頁也載入社團，才能建立活動與社團的關聯。
     if (!session) {
+      editor.close(false);
+      setSelectedClubId(null);
+      setSelectedEventId(null);
+      setFormState(emptyClubForm);
+      setEventFormState(emptyEventForm);
       setClubs([]);
       setEvents([]);
       return;
@@ -292,7 +297,13 @@ export function AdminApp() {
       return;
     }
 
-    await supabase.auth.signOut();
+    if (!editor.canLeave()) return;
+    const { error } = await supabase.auth.signOut();
+    if (error) {
+      setErrorMessage(error.message);
+      return;
+    }
+    editor.close(false);
     setSelectedClubId(null);
     setSelectedEventId(null);
     setFormState(emptyClubForm);
@@ -302,16 +313,19 @@ export function AdminApp() {
 
   function handleSelectSection(section: AdminSection) {
     // 切換後台表單時清掉前一個分頁留下的成功或錯誤訊息。
+    if (section === activeSection || !editor.canLeave()) return;
+    editor.close(false);
+    setSelectedClubId(null);
+    setSelectedEventId(null);
+    setFormState(emptyClubForm);
+    setEventFormState(emptyEventForm);
     setActiveSection(section);
     setMessage("");
     setErrorMessage("");
   }
 
   function handleSelectClub(club: FireDanceClub) {
-    if (isCreatingClub) {
-      return;
-    }
-
+    if (!editor.begin()) return;
     setSelectedClubId(club.id);
     setFormState(toClubFormState(club));
     setMessage("");
@@ -319,25 +333,25 @@ export function AdminApp() {
   }
 
   function handleNewClub() {
+    if (!editor.begin()) return;
     setSelectedClubId(null);
     setFormState(emptyClubForm);
     setMessage("");
     setErrorMessage("");
   }
 
-  function handleCancelNewClub() {
-    const firstClub = clubs[0] ?? null;
-    setSelectedClubId(firstClub?.id ?? null);
-    setFormState(firstClub ? toClubFormState(firstClub) : emptyClubForm);
-    setMessage("");
-    setErrorMessage("");
+  function closeClub() {
+    editor.close();
+    setSelectedClubId(null);
   }
 
   function setVideos(videoLinks: Recording[]) {
+    editor.markDirty();
     setEventFormState(prev => ({...prev, videoLinks}));
   }
 
   function handleSelectEvent(event: ManagedEvent) {
+    if (!editor.begin()) return;
     setSelectedEventId(event.id);
     setEventFormState(toEventFormState(event));
     setMessage("");
@@ -345,18 +359,16 @@ export function AdminApp() {
   }
 
   function handleNewEvent() {
+    if (!editor.begin()) return;
     setSelectedEventId(null);
     setEventFormState(emptyEventForm);
     setMessage("");
     setErrorMessage("");
   }
 
-  function handleCancelNewEvent() {
-    const firstEvent = events[0] ?? null;
-    setSelectedEventId(firstEvent?.id ?? null);
-    setEventFormState(firstEvent ? toEventFormState(firstEvent) : emptyEventForm);
-    setMessage("");
-    setErrorMessage("");
+  function closeEvent() {
+    editor.close();
+    setSelectedEventId(null);
   }
 
   async function handleSaveClub(event: FormEvent<HTMLFormElement>) {
@@ -376,7 +388,7 @@ export function AdminApp() {
       }
 
       await loadClubs();
-      handleNewClub();
+      closeClub();
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "社團資料儲存失敗。");
     } finally {
@@ -385,7 +397,7 @@ export function AdminApp() {
   }
 
   async function handleArchiveClub() {
-    if (!selectedClubId) {
+    if (!selectedClubId || !window.confirm("確定封存這筆資料？封存後將停止公開顯示。")) {
       return;
     }
 
@@ -396,7 +408,7 @@ export function AdminApp() {
     try {
       await archiveClub(selectedClubId);
       await loadClubs();
-      handleNewClub();
+      closeClub();
       setMessage("社團資料已封存。");
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "社團資料封存失敗。");
@@ -422,7 +434,7 @@ export function AdminApp() {
       }
 
       await loadEvents();
-      handleNewEvent();
+      closeEvent();
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "活動資料儲存失敗。");
     } finally {
@@ -431,7 +443,7 @@ export function AdminApp() {
   }
 
   async function handleArchiveEvent() {
-    if (!selectedEventId) {
+    if (!selectedEventId || !window.confirm("確定封存這筆資料？封存後將停止公開顯示。")) {
       return;
     }
 
@@ -442,7 +454,7 @@ export function AdminApp() {
     try {
       await archiveEvent(selectedEventId);
       await loadEvents();
-      handleNewEvent();
+      closeEvent();
       setMessage("活動資料已封存。");
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "活動資料封存失敗。");
@@ -521,7 +533,7 @@ export function AdminApp() {
           <p className="eyebrow">Admin</p>
           <h1>{adminTitle}</h1>
         </div>
-        <button className="admin-secondary-button" type="button" onClick={handleLogout}>
+        <button className="admin-secondary-button" type="button" disabled={isSaving} onClick={handleLogout}>
           登出
         </button>
       </header>
@@ -530,6 +542,7 @@ export function AdminApp() {
         <button
           className={activeSection === "clubs" ? "is-active" : ""}
           type="button"
+          disabled={isSaving}
           onClick={() => handleSelectSection("clubs")}
         >
           社團
@@ -537,6 +550,7 @@ export function AdminApp() {
         <button
           className={activeSection === "events" ? "is-active" : ""}
           type="button"
+          disabled={isSaving}
           onClick={() => handleSelectSection("events")}
         >
           活動
@@ -544,6 +558,7 @@ export function AdminApp() {
         <button
           className={activeSection === "learning" ? "is-active" : ""}
           type="button"
+          disabled={isSaving}
           onClick={() => handleSelectSection("learning")}
         >
           教學與文章
@@ -551,19 +566,20 @@ export function AdminApp() {
         <button
           className={activeSection === "online" ? "is-active" : ""}
           type="button"
+          disabled={isSaving}
           onClick={() => handleSelectSection("online")}
         >
           網路活動
         </button>
       </nav>
 
-      <div className="admin-layout">
+      <div className="admin-layout" aria-busy={isSaving}>
         {activeSection === "clubs" ? (
           <>
             <section className="admin-card">
               <div className="admin-card__title">
                 <h2>社團列表</h2>
-                <button type="button" onClick={handleNewClub} disabled={isCreatingClub}>
+                <button type="button" onClick={handleNewClub} disabled={isSaving}>
                   新增社團
                 </button>
               </div>
@@ -581,7 +597,7 @@ export function AdminApp() {
                         type="button"
                         key={club.id}
                         onClick={() => handleSelectClub(club)}
-                        disabled={isCreatingClub}
+                        disabled={isSaving}
                       >
                         <span>{club.clubName}</span>
                         <small>
@@ -594,9 +610,16 @@ export function AdminApp() {
               </div>
             </section>
 
-            <section className="admin-card">
+            {!editor.open ? (
+              <div className="admin-idle" role="status">
+                {message && <p className="admin-success">{message}</p>}
+                {errorMessage && <p className="admin-error">{errorMessage}</p>}
+                {!message && !errorMessage && "選擇一筆資料進行編輯，或點選新增。"}
+              </div>
+            ) : (
+            <section className="admin-card admin-editor" ref={editor.panel} tabIndex={-1} aria-label="編輯表單">
               <h2>{selectedClub ? "編輯社團" : "新增社團"}</h2>
-              <form className="admin-form" onSubmit={handleSaveClub}>
+              <form className="admin-form" inert={isSaving} onChange={editor.markDirty} onSubmit={handleSaveClub}>
                 <label>
                   社團名稱
                   <input
@@ -680,9 +703,7 @@ export function AdminApp() {
                   </select>
                 </label>
 
-                {message ? <p className="admin-success">{message}</p> : null}
-                {errorMessage ? <p className="admin-error">{errorMessage}</p> : null}
-
+                {errorMessage && <p role="alert" className="admin-error">{errorMessage}</p>}
                 <div className="admin-actions">
                   <button type="submit" disabled={isSaving}>
                     {isSaving ? "儲存中" : "儲存"}
@@ -696,26 +717,26 @@ export function AdminApp() {
                     >
                       封存
                     </button>
-                  ) : (
+                  ) : null}
                     <button
                       className="admin-secondary-button"
                       type="button"
-                      onClick={handleCancelNewClub}
+                      onClick={() => { if (editor.canLeave()) { closeClub(); setErrorMessage(""); } }}
                       disabled={isSaving}
                     >
-                      取消新增
-                    </button>
-                  )}
+                      {selectedClubId ? "取消編輯" : "取消新增"}
+                  </button>
                 </div>
               </form>
             </section>
+            )}
           </>
         ) : activeSection === "events" ? (
           <>
             <section className="admin-card">
               <div className="admin-card__title">
                 <h2>活動列表</h2>
-                <button type="button" onClick={handleNewEvent} disabled={isCreatingEvent}>
+                <button type="button" onClick={handleNewEvent} disabled={isSaving}>
                   新增活動
                 </button>
               </div>
@@ -772,7 +793,7 @@ export function AdminApp() {
                       }
                       type="button"
                       key={event.id}
-                      onClick={() => handleSelectEvent(event)}
+                      onClick={() => handleSelectEvent(event)} disabled={isSaving}
                     >
                       <span>{event.title}</span>
                       <small>
@@ -786,9 +807,16 @@ export function AdminApp() {
               </div>
             </section>
 
-            <section className="admin-card">
+            {!editor.open ? (
+              <div className="admin-idle" role="status">
+                {message && <p className="admin-success">{message}</p>}
+                {errorMessage && <p className="admin-error">{errorMessage}</p>}
+                {!message && !errorMessage && "選擇一筆資料進行編輯，或點選新增。"}
+              </div>
+            ) : (
+            <section className="admin-card admin-editor" ref={editor.panel} tabIndex={-1} aria-label="編輯表單">
               <h2>{selectedEvent ? "編輯活動" : "新增活動"}</h2>
-              <form className="admin-form" onSubmit={handleSaveEvent}>
+              <form className="admin-form" inert={isSaving} onChange={editor.markDirty} onSubmit={handleSaveEvent}>
                 <label>
                   活動名稱
                   <input
@@ -997,9 +1025,7 @@ export function AdminApp() {
                   </select>
                 </label>
 
-                {message ? <p className="admin-success">{message}</p> : null}
-                {errorMessage ? <p className="admin-error">{errorMessage}</p> : null}
-
+                {errorMessage && <p role="alert" className="admin-error">{errorMessage}</p>}
                 <div className="admin-actions">
                   <button type="submit" disabled={isSaving}>
                     {isSaving ? "儲存中" : "儲存"}
@@ -1013,24 +1039,24 @@ export function AdminApp() {
                     >
                       封存
                     </button>
-                  ) : (
+                  ) : null}
                     <button
                       className="admin-secondary-button"
                       type="button"
-                      onClick={handleCancelNewEvent}
+                      onClick={() => { if (editor.canLeave()) { closeEvent(); setErrorMessage(""); } }}
                       disabled={isSaving}
                     >
-                      取消新增
-                    </button>
-                  )}
+                      {selectedEventId ? "取消編輯" : "取消新增"}
+                  </button>
                 </div>
               </form>
             </section>
+            )}
           </>
         ) : activeSection === "learning" ? (
-          <AdminLearningContents />
+          <AdminLearningContents editor={editor} />
         ) : (
-          <AdminOnlineActivities />
+          <AdminOnlineActivities editor={editor} />
         )}
       </div>
     </main>
