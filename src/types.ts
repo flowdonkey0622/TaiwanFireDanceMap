@@ -1,6 +1,10 @@
 export type CountyName = string;
 
 export type FireDanceEvent = {
+  videoSeason?: string;
+  videoTitle?: string;
+  videoDate?: string;
+  videoLinks?: import("./services/recordings").Recording[];
   id: string;
   county: CountyName;
   title: string;
@@ -41,3 +45,4 @@ export type CountyFeature = GeoJSON.Feature<
   GeoJSON.Geometry,
   CountyFeatureProperties
 >;
+

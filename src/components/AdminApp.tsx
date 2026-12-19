@@ -1,3 +1,4 @@
+import { videoKinds, seasons, type Recording } from "../services/recordings";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { logoUrl } from "../assets";
@@ -54,6 +55,7 @@ const emptyEventForm: EventInput = {
   status: "draft",
   clubId: "",
   slug: "",
+  videoTitle: "", videoDate: "", videoSeason: "", videoLinks: [],
   calendarTitle: "",
   calendarTone: "",
 };
@@ -83,6 +85,10 @@ function toEventFormState(event: ManagedEvent): EventInput {
     status: event.status,
     clubId: event.clubId ?? "",
     slug: event.slug ?? "",
+    videoTitle: event.videoTitle ?? "",
+    videoSeason: event.videoSeason ?? "",
+    videoDate: event.videoDate ?? "",
+    videoLinks: event.videoLinks ?? [],
     calendarTitle: event.calendarTitle ?? "",
     calendarTone: event.calendarTone ?? "",
   };
@@ -327,11 +333,11 @@ export function AdminApp() {
     setErrorMessage("");
   }
 
-  function handleSelectEvent(event: ManagedEvent) {
-    if (isCreatingEvent) {
-      return;
-    }
+  function setVideos(videoLinks: Recording[]) {
+    setEventFormState(prev => ({...prev, videoLinks}));
+  }
 
+  function handleSelectEvent(event: ManagedEvent) {
     setSelectedEventId(event.id);
     setEventFormState(toEventFormState(event));
     setMessage("");
@@ -628,22 +634,6 @@ export function AdminApp() {
                   </select>
                 </label>
                 <label>
-                  連結社團
-                  <select
-                    value={eventFormState.clubId}
-                    onChange={(event) =>
-                      setEventFormState({ ...eventFormState, clubId: event.target.value })
-                    }
-                  >
-                    <option value="">非社團活動</option>
-                    {clubs.map((club) => (
-                      <option value={club.id} key={club.id}>
-                        {club.clubName}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
                   簡介
                   <textarea
                     rows={4}
@@ -783,11 +773,10 @@ export function AdminApp() {
                       type="button"
                       key={event.id}
                       onClick={() => handleSelectEvent(event)}
-                      disabled={isCreatingEvent}
                     >
                       <span>{event.title}</span>
                       <small>
-                        {event.date}{event.endDate ? `～${event.endDate}` : ""} / {event.county} / {statusLabel(event.status)}
+                        {event.date}{event.endDate ? `～${event.endDate}` : ""} / {event.county} / {statusLabel(event.status)}{event.videoSeason && (event.videoLinks?.length ? " · 已收錄" : " · 待補影片")}
                       </small>
                     </button>
                   ))
@@ -899,6 +888,59 @@ export function AdminApp() {
                   />
                 </label>
                 <label>
+                  連結社團
+                  <select
+                    value={eventFormState.clubId}
+                    onChange={(event) =>
+                      setEventFormState({ ...eventFormState, clubId: event.target.value })
+                    }
+                  >
+                    <option value="">非社團活動</option>
+                    {clubs.map((club) => (
+                      <option value={club.id} key={club.id}>
+                        {club.clubName}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <fieldset className="film-editor">
+                  <legend>成發影片</legend>
+                  <label>季別
+                    <select value={eventFormState.videoSeason}
+                      onChange={e=>setEventFormState({...eventFormState,videoSeason:e.target.value})}>
+                      <option value="" disabled={!!eventFormState.videoLinks.length}>不收錄</option>
+                      {seasons.map(v=><option key={v}>{v}</option>)}
+                    </select>
+                  </label>
+                  {eventFormState.videoSeason && <>
+                    <label>成發主題（預設使用活動名稱）
+                      <input maxLength={160} value={eventFormState.videoTitle}
+                        onChange={e=>setEventFormState({...eventFormState,videoTitle:e.target.value})}/>
+                    </label>
+                    <label>影片發布日（選填）
+                      <input type="date" value={eventFormState.videoDate}
+                        onChange={e=>setEventFormState({...eventFormState,videoDate:e.target.value})}/>
+                    </label>
+                    <small>只填公開影片。首筆為封面，沒有連結時列為待補。播放清單可貼第一支影片含 list 的網址。</small>
+                    {eventFormState.videoLinks.map((link,i,links)=>{
+                      const change = (patch:Partial<Recording>) => setVideos(links.map((v,j)=>i===j?{...v,...patch}:v));
+                      return <div key={i}>
+                        <label>{i+1} · 影片類型
+                          <select value={link.kind} onChange={e=>change({kind:e.target.value})}>
+                            {videoKinds.map(v=><option key={v}>{v}</option>)}
+                          </select>
+                        </label>
+                        <label>YouTube 連結
+                          <input type="url" required value={link.url} onChange={e=>change({url:e.target.value})}/>
+                        </label>
+                        {i>0 && <button type="button" onClick={()=>setVideos([link,...links.filter((_,j)=>i!==j)])}>設為主影片</button>}
+                        <button type="button" onClick={()=>setVideos(links.filter((_,j)=>i!==j))}>移除</button>
+                      </div>;
+                    })}
+                    <button type="button" onClick={()=>setVideos([...eventFormState.videoLinks,{kind:"完整版",url:""}])}>＋ 新增影片</button>
+                  </>}
+                </fieldset>
+                <label>
                   Slug
                   <input
                     value={eventFormState.slug}
@@ -994,3 +1036,4 @@ export function AdminApp() {
     </main>
   );
 }
+

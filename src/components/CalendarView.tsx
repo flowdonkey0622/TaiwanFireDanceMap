@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { logoUrl } from "../assets";
 import type { CalendarEventTone, FireDanceEvent } from "../types";
 
@@ -218,7 +218,7 @@ export function CalendarView({ events }: CalendarViewProps) {
                     {dayEvents.map((event) => {
                       const eventLabel = event.calendarTitle ?? event.clubName ?? event.title;
 
-                      return event.link ? (
+                      return <Fragment key={event.id}>{event.link ? (
                         <a
                           className={eventClassName(event)}
                           href={event.link}
@@ -233,7 +233,10 @@ export function CalendarView({ events }: CalendarViewProps) {
                         <span className={eventClassName(event)} key={event.id}>
                           {eventLabel}
                         </span>
-                      );
+                      )}
+                      {event.videoLinks?.[0] && <a className="calendar-video" href={event.videoLinks[0].url}
+                        target="_blank" rel="noreferrer" aria-label={eventLabel + "觀看影片"}>▶ 影片</a>}
+                      </Fragment>;
                     })}
                   </div>
                 </div>
@@ -245,3 +248,4 @@ export function CalendarView({ events }: CalendarViewProps) {
     </section>
   );
 }
+

@@ -1,3 +1,4 @@
+import { normalizeVideo, videoKinds, type Recording } from "./recordings";
 import { supabase } from "../lib/supabase";
 import type { CalendarEventTone, FireDanceEvent } from "../types";
 
@@ -26,6 +27,10 @@ export type ManagedEvent = FireDanceEvent & {
 };
 
 export type EventInput = {
+  videoSeason: string;
+  videoTitle: string;
+  videoDate: string;
+  videoLinks: Recording[];
   title: string;
   eventDate: string;
   endDate: string;
@@ -42,6 +47,10 @@ export type EventInput = {
 };
 
 type EventRow = {
+  video_season: string | null;
+  video_title: string | null;
+  video_date: string | null;
+  video_links: Recording[];
   id: string;
   title: string;
   event_date: string;
@@ -138,6 +147,10 @@ function getJoinedClubName(clubs: EventRow["clubs"]): string | null {
 // 資料庫欄位轉換集中在這裡，後台元件可維持 camelCase 命名。
 function toManagedEvent(row: EventRow): ManagedEvent {
   return {
+    videoSeason: row.video_season ?? "",
+    videoTitle: row.video_title ?? "",
+    videoDate: row.video_date ?? "",
+    videoLinks: row.video_links.filter(link => normalizeVideo(link.url) === link.url && !!link.url),
     id: row.id,
     title: row.title,
     date: row.event_date,
@@ -175,6 +188,15 @@ function toEventRow(input: EventInput) {
   }
 
   return {
+    video_season: input.videoSeason || null,
+    video_title: input.videoSeason && input.videoTitle.trim() || null,
+    video_date: input.videoSeason && input.videoDate || null,
+    video_links: input.videoLinks.map(({kind, url}, i) => {
+      if (!input.videoSeason) throw new Error("請選擇成發季別，或先移除影片。");
+      const clean = normalizeVideo(url);
+      if (!clean || !videoKinds.includes(kind)) throw new Error(`請確認第 ${i+1} 筆 YouTube 連結與類型。`);
+      return {kind, url: clean};
+    }),
     title: getTrimmedText(input.title, "活動名稱", 160),
     event_date: input.eventDate,
     end_date: input.endDate || null,
@@ -199,7 +221,7 @@ export async function getManagedEvents(): Promise<ManagedEvent[]> {
   const { data, error } = await supabase
     .from("events")
     .select(
-      "id, title, event_date, end_date, county, venue, type, summary, link, status, club_id, slug, calendar_title, calendar_tone, clubs(club_name)",
+      "id, title, event_date, end_date, county, venue, type, summary, link, status, club_id, slug, calendar_title, calendar_tone, video_season, video_title, video_date, video_links, clubs(club_name)",
     )
     .order("event_date", { ascending: true })
     .order("title", { ascending: true });
@@ -219,7 +241,7 @@ export async function getPublishedEvents(): Promise<FireDanceEvent[]> {
   const { data, error } = await supabase
     .from("events")
     .select(
-      "id, title, event_date, end_date, county, venue, type, summary, link, status, club_id, slug, calendar_title, calendar_tone, clubs(club_name)",
+      "id, title, event_date, end_date, county, venue, type, summary, link, status, club_id, slug, calendar_title, calendar_tone, video_season, video_title, video_date, video_links, clubs(club_name)",
     )
     .eq("status", "published")
     .order("event_date", { ascending: true })
@@ -270,3 +292,4 @@ export async function archiveEvent(id: string): Promise<void> {
     throw error;
   }
 }
+

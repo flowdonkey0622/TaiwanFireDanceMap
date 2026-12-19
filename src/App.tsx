@@ -1,3 +1,4 @@
+import { VideosPage } from "./pages/VideosPage";
 import { useEffect, useMemo, useState } from "react";
 import { logoUrl } from "./assets";
 import { ArticleDetailPage } from "./pages/ArticleDetailPage";
@@ -7,7 +8,7 @@ import { ClubsPage } from "./pages/ClubsPage";
 import { MapPage } from "./pages/MapPage";
 import { TutorialsPage } from "./pages/TutorialsPage";
 
-type PublicRoute = "map" | "calendar" | "tutorials" | "clubs" | "articles";
+type PublicRoute = "map" | "videos" | "calendar" | "tutorials" | "clubs" | "articles";
 
 type NavItem = {
   route: PublicRoute;
@@ -18,6 +19,7 @@ type NavItem = {
 const navItems: NavItem[] = [
   { route: "map", path: "/", label: "互動地圖" },
   { route: "calendar", path: "/calendar", label: "活動日曆" },
+  { route: "videos", path: "/videos", label: "成發影片" },
   { route: "tutorials", path: "/tutorials", label: "教學影片" },
   { route: "clubs", path: "/clubs", label: "火舞社團" },
   { route: "articles", path: "/articles", label: "文章連結" },
@@ -98,6 +100,8 @@ function replaceFallbackRouteUrl() {
 
 function PublicPage({ articleSlug, route }: { articleSlug: string | null; route: PublicRoute }) {
   // 頁面檔負責各自的資料載入與組合，避免 App 承擔所有頁面細節。
+  if (route === "videos") return <VideosPage />;
+
   if (route === "calendar") {
     return <CalendarPage />;
   }
@@ -230,3 +234,4 @@ function App() {
 }
 
 export default App;
+
