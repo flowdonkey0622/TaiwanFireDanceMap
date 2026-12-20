@@ -1,6 +1,7 @@
 import { VideosPage } from "./pages/VideosPage";
 import { useEffect, useMemo, useState } from "react";
 import { logoUrl } from "./assets";
+import { getSeoPage, siteUrl } from "./seo";
 import { ArticleDetailPage } from "./pages/ArticleDetailPage";
 import { ArticlesPage } from "./pages/ArticlesPage";
 import { CalendarPage } from "./pages/CalendarPage";
@@ -85,7 +86,7 @@ function getPublicRouteFromLocation(): PublicRoute {
 
 function getRouteHref(path: string) {
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-  return path === "/" ? import.meta.env.BASE_URL : `${basePath}${path}`;
+  return path === "/" ? import.meta.env.BASE_URL : `${basePath}${path}/`;
 }
 
 // 404 fallback 會把 GitHub Pages 子路徑導到 /?p=/target。
@@ -137,6 +138,20 @@ function App() {
     () => navItems.find((item) => item.route === activeRoute) ?? navItems[0],
     [activeRoute],
   );
+
+  useEffect(() => {
+    const page = getSeoPage(activeRoutePath);
+    document.querySelector('meta[name="robots"]')?.setAttribute("content", page ? "index,follow" : "noindex,follow");
+    if (!page) return;
+
+    const url = siteUrl + page.path;
+    document.title = page.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", page.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", page.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", page.description);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+  }, [activeRoutePath]);
 
   useEffect(() => {
     replaceFallbackRouteUrl();

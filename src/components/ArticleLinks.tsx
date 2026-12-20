@@ -10,7 +10,7 @@ function getArticleHref(article: ArticleLink) {
 
 function getWebArticleHref(article: ArticleLink) {
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-  return article.webArticleSlug ? `${basePath}/articles/${article.webArticleSlug}` : undefined;
+  return article.webArticleSlug ? `${basePath}/articles/${article.webArticleSlug}/` : undefined;
 }
 
 function handleInternalArticleClick(

@@ -12,7 +12,7 @@ type ArticleHeading = {
 
 function getArticlesHref() {
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-  return `${basePath}/articles`;
+  return `${basePath}/articles/`;
 }
 
 function getSafeMarkdownUrl(url: string | undefined): string | undefined {
