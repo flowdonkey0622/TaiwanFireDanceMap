@@ -41,6 +41,8 @@
  .rows .still b {bottom:2px;left:2px;font-size:11px}
  .rows .still i {display:none}
  .rows h3 {font-size:16px}
- .rows .record>a {grid-template-columns:34% 1fr}
+ .rows .record>a {grid-template-columns:34% 1fr;align-items:stretch}
+ .rows .still {aspect-ratio:auto}
+ .rows .still img {position:absolute;inset:0}
  .cinema button {padding:8px 10px}
 }
