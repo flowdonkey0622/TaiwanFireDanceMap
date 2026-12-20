@@ -932,7 +932,7 @@ export function AdminApp() {
                   </select>
                 </label>
                 <fieldset className="film-editor">
-                  <legend>成發影片</legend>
+                  <legend>表演影片</legend>
                   <label>季別
                     <select value={eventFormState.videoSeason}
                       onChange={e=>setEventFormState({...eventFormState,videoSeason:e.target.value})}>

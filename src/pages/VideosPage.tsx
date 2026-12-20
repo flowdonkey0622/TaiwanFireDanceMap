@@ -38,7 +38,7 @@ export function VideosPage() {
   const [filters, set] = useState(initial);
   const [list, showList] = useState(false);
   if (eventsLoadState === "error") return <p role="alert">{eventsErrorMessage}</p>;
-  if (eventsLoadState !== "success") return <p role="status">載入成發影片中…</p>;
+  if (eventsLoadState !== "success") return <p role="status">載入表演影片中…</p>;
   const all = events.filter(e => e.videoSeason && e.videoLinks?.length);
   const norm = (s:string) => s.trim().toLowerCase().replaceAll("臺","台");
   const matches = all.filter(e =>
@@ -57,7 +57,7 @@ export function VideosPage() {
     </select>;
   }
   return <div className="cinema">
-    <header><h2>成發影片</h2>
+    <header><h2>表演影片</h2>
       <div>{["影片牆","列表"].map((label,i) => <button key={label} aria-pressed={list === !!i}
         onClick={() => showList(!!i)}>{label}</button>)}</div>
     </header>
