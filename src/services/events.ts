@@ -10,6 +10,7 @@ export const eventTypeLabels: Record<EventType, string> = {
   jam: "交流 Jam",
   performance: "演出",
   festival: "節慶",
+  competition: "賽事",
 };
 
 export const calendarToneLabels: Record<CalendarEventTone, string> = {
@@ -69,7 +70,7 @@ type EventRow = {
 };
 
 const eventStatuses: EventStatus[] = ["draft", "published", "archived"];
-const eventTypes: EventType[] = ["workshop", "jam", "performance", "festival"];
+const eventTypes = Object.keys(eventTypeLabels);
 
 // 驗證邏輯靠近 Supabase 寫入點，避免無效表單資料繞過 UI 後直接寫入。
 function getTrimmedText(value: string, label: string, maxLength: number): string {
@@ -87,7 +88,7 @@ function isEventStatus(status: unknown): status is EventStatus {
 }
 
 function isEventType(type: unknown): type is EventType {
-  return eventTypes.includes(type as EventType);
+  return typeof type === "string" && eventTypes.includes(type);
 }
 
 function getSafeExternalUrl(url: string | null): string | null {

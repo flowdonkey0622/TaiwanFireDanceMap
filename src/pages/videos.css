@@ -3,10 +3,15 @@
 .cinema button,.film-filters :is(input,select),.film-editor button {border:1px solid #dfcbb4;background:#fffcf5;color:#61391f;border-radius:8px;min-height:42px;padding:8px 13px;font:inherit}
 .cinema button,.film-editor button,.cinema summary {cursor:pointer;font-weight:700}
 .cinema button+button {margin-left:5px}
-.cinema button[aria-pressed=true] {background:#932f1c;color:white;border-color:#932f1c}
+.cinema button:is([aria-pressed=true],[aria-expanded=true]) {background:#932f1c;color:white;border-color:#932f1c}
 .film-filters input {flex:1;min-width:190px}
 .film-filters select {min-width:0;width:100%}
 @media(min-width:951px){.film-filters select {width:auto}}
+.film-toggle {position:relative;display:grid;place-items:center;min-width:44px}
+.film-toggle span {position:absolute;right:-5px;top:-7px;background:#932f1c;color:white;border:1px solid white;border-radius:50%;width:20px;line-height:18px;font-size:12px}
+#film-extra:not([hidden]) {display:flex;flex-wrap:wrap;gap:10px;flex-basis:100%}
+#film-extra select {flex:1 1 135px}
+.film-clear {grid-column:1/-1}
 .films {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
 .record {background:#fffcf6;border-radius:15px;box-shadow:0 5px 18px #55280012;overflow:hidden;border:1px solid #eedbc6;overflow-wrap:anywhere}
 .record a {display:block;color:inherit;text-decoration:none}
@@ -32,7 +37,9 @@
  .films {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
  .map-section .view-tabs {display:grid;grid-template-columns:repeat(3,1fr);width:100%}
  .map-section .view-tab {min-width:0;padding:10px 2px;font-size:14px}
- .film-filters {display:grid;grid-template-columns:1fr 1fr}
+ .film-filters {display:grid;grid-template-columns:1fr 1.3fr auto}
+ #film-extra {grid-column:1/-1}
+ .film-filters select {padding-left:6px;padding-right:24px}
  .film-filters input {grid-column:1/-1}
 }
 @media(max-width:620px){

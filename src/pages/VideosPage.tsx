@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { usePublishedEvents } from "../hooks/usePublishedEvents";
+import { eventTypeLabels } from "../services/events";
 import type { FireDanceEvent } from "../types";
 import "./videos.css";
 
@@ -32,10 +33,12 @@ function Card({ event }: { event: FireDanceEvent }) {
   </article>;
 }
 
-const initial = { query: "", year: "", season: "", county: "", kind: "" };
+const initial = { query: "", year: "", type: "", season: "", county: "", kind: "" };
 export function VideosPage() {
   const { events, eventsLoadState, eventsErrorMessage } = usePublishedEvents();
   const [filters, set] = useState(initial);
+  const [expanded, setExpanded] = useState(false);
+  const extraCount = [filters.season, filters.county, filters.kind].filter(Boolean).length;
   const [list, showList] = useState(false);
   if (eventsLoadState === "error") return <p role="alert">{eventsErrorMessage}</p>;
   if (eventsLoadState !== "success") return <p role="status">載入表演影片中…</p>;
@@ -43,6 +46,7 @@ export function VideosPage() {
   const norm = (s:string) => s.trim().toLowerCase().replaceAll("臺","台");
   const matches = all.filter(e =>
     (!filters.year || e.date.startsWith(filters.year)) &&
+    (!filters.type || eventTypeLabels[e.type] === filters.type) &&
     (!filters.season || e.videoSeason === filters.season) &&
     (!filters.county || e.county === filters.county) &&
     norm([e.title,e.videoTitle,e.clubName,e.calendarTitle,e.county].join(" ")).includes(norm(filters.query)));
@@ -65,10 +69,20 @@ export function VideosPage() {
       <input type="search" aria-label="搜尋社團或成發名稱" placeholder="搜尋社團、學校或成發名稱" value={filters.query}
         onChange={e => set({...filters, query:e.target.value})}/>
       {select("year","年份",all.map(e=>e.date.slice(0,4)).sort().reverse())}
-      {select("season","季別",all.map(e=>e.videoSeason!))}
-      {select("county","縣市",all.map(e=>e.county))}
-      {select("kind","類型",all.flatMap(e=>e.videoLinks?.map(v=>v.kind) ?? []))}
-      <button onClick={()=>set(initial)}>清除篩選</button>
+      {select("type","活動類型",Object.values(eventTypeLabels))}
+      <button className="film-toggle" aria-label={`進階篩選，已套用 ${extraCount} 項`}
+        aria-expanded={expanded} aria-controls="film-extra" onClick={()=>setExpanded(!expanded)}>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+          <path d="M3 4h18l-7 8v6l-4 2v-8z"/>
+        </svg>
+        {extraCount > 0 && <span>{extraCount}</span>}
+      </button>
+      <div id="film-extra" hidden={!expanded}>
+        {select("season","季別",all.map(e=>e.videoSeason!))}
+        {select("county","縣市",all.map(e=>e.county))}
+        {select("kind","影片類型",all.flatMap(e=>e.videoLinks?.map(v=>v.kind) ?? []))}
+      </div>
+      {Object.values(filters).some(Boolean) && <button className="film-clear" onClick={()=>set(initial)}>清除篩選</button>}
     </div>
     <header>
       <strong aria-live="polite">可觀看 {results.length} 場</strong>

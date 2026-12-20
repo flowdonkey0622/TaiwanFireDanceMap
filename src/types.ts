@@ -11,7 +11,7 @@ export type FireDanceEvent = {
   date: string;
   endDate?: string | null;
   venue: string;
-  type: "workshop" | "jam" | "performance" | "festival";
+  type: "workshop" | "jam" | "performance" | "festival" | "competition";
   summary: string;
   link: string;
   clubId?: string | null;
