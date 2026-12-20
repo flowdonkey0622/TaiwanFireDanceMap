@@ -56,14 +56,10 @@ function getEventDateKeys(event: FireDanceEvent): string[] {
   return dateKeys;
 }
 
-function getDayLabel(date: Date, inMonth: boolean, monthIndex: number): string {
-  if (date.getDate() === 1 || !inMonth) {
+function getDayLabel(date: Date, index: number): string {
+  if (index === 0 || date.getDate() === 1) {
     const label = monthNames[date.getMonth()];
     return `${label} ${date.getDate()}`;
-  }
-
-  if (date.getMonth() !== monthIndex) {
-    return `${date.getMonth() + 1}/${date.getDate()}`;
   }
 
   return String(date.getDate());
@@ -206,7 +202,7 @@ export function CalendarView({ events }: CalendarViewProps) {
           </div>
 
           <div className="calendar-grid">
-            {days.map((day) => {
+            {days.map((day, index) => {
               const dateKey = toDateKey(day.date);
               const dayEvents = eventsByDate[dateKey] ?? [];
               const isToday = dateKey === todayKey;
@@ -223,7 +219,7 @@ export function CalendarView({ events }: CalendarViewProps) {
                   key={dateKey}
                 >
                   <span className="calendar-date">
-                    {getDayLabel(day.date, day.inMonth, safeActiveMonth.monthIndex)}
+                    {getDayLabel(day.date, index)}
                     {isToday ? <small>今日</small> : null}
                   </span>
                   <div className="calendar-cell__events">
