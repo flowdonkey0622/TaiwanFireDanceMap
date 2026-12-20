@@ -52,7 +52,7 @@ const bodyTracingFrameworkBody = `> 本文為繁體中文校訂稿，內容依 G
 本研究僅聚焦於中央的軀幹區域，該區域包含肩膀上方與下方的所有區域（含背後）以及其間的軌跡。透過將頭頂上方區域劃分為獨立區域，軀幹區域形成了一個完全對稱的十字形。  
 因此，在後續章節中，我將其稱為「**身體十字**」（body cross）。  
 
-![圖 1. Body Tracing 的身體分區](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FzHbTBKzR0j5jWbp5Uhu1%252FFig%25201.png%3Falt%3Dmedia%26token%3Dcd42e614-f89e-4dbe-8371-e4c93f5912c9&width=768&dpr=3&quality=100&sign=9e76fad9&sv=2)\\
+![圖 1. Body Tracing 的身體分區](/articles/body-tracing-framework/fig-01.png)\\
 _圖 1. Body Tracing 的身體分區_
 
 ### 系統化原則
@@ -63,7 +63,7 @@ _圖 1. Body Tracing 的身體分區_
 在我提出的系統中，**身體十字區域**（body cross zone）內的所有 poi 軌跡，皆可拆成同一類連接前、後平面的軌跡段，也就是繞環（圖 2）。\\
 換言之，身體十字區域內的**任何動作**，都可以表示為不同位置繞環的組合。「繞環」的用法較廣，先說明本文採用的定義。
 
-![圖 2. 繞環軌跡](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FfTArBUQGULf2jEpAEhXo%252FFig%25202.png%3Falt%3Dmedia%26token%3Da6a6fec6-dcc7-452f-a74e-c3cc84d3ff04&width=768&dpr=3&quality=100&sign=ff4c8a4c&sv=2)\\
+![圖 2. 繞環軌跡](/articles/body-tracing-framework/fig-02.png)\\
 _圖 2. 繞環軌跡_
  
 **繞環**（reel）是一種處於牆面平面（wall plane）配置下的週期性運動，其中 poi 在前平面與後平面之間持續來回移動，並在每個平面各旋轉一圈；從 poi 操縱者的視角來看，其軌跡近似無限符號（∞）。\\
@@ -92,7 +92,7 @@ _圖 2. 繞環軌跡_
 | High back | 頭部後方 |
 | Low back | 背後 |
 
-![圖 3. 身體十字的六種手部位置與定位符號](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252F8NEBXn6ZRol3USH0hfes%252FFig%25203.png%3Falt%3Dmedia%26token%3D5af699cb-3ea8-449a-8d58-138b96d39204&width=768&dpr=3&quality=100&sign=f5f16153&sv=2)\\
+![圖 3. 身體十字的六種手部位置與定位符號](/articles/body-tracing-framework/fig-03.png)\\
 _圖 3. 身體十字的六種手部位置與定位符號_
 
 身體十字區域內**編織**（weaves）的任何其他位置，皆可視為上述位置的替代形式。  
@@ -114,7 +114,7 @@ _圖 3. 身體十字的六種手部位置與定位符號_
 在掌握每隻手所有可能的位置後，我們便能建立一個雙手定位選項的矩陣：將右手的位置沿水平方向排列，左手的位置沿垂直方向排列，並把相似的組合歸類在一起（圖 4）。  
 我們可以清楚看見，從左上角延伸至右下角對角線上的所有群組皆為完全對稱；而其餘群組則屬於非對稱位置，並在對角線另一側擁有彼此鏡像對應的配對組合。這些成對的群組在圖中以相同顏色標示。
 
-![圖 4. 定位矩陣](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FXF1pgzXXIxN1KIRxY2WW%252FFig%25204.png%3Falt%3Dmedia%26token%3Dfb166ad4-c48f-4034-9b18-c607d1f7a3a1&width=768&dpr=3&quality=100&sign=734b5f80&sv=2)\\
+![圖 4. 定位矩陣](/articles/body-tracing-framework/fig-04.png)\\
 _圖 4. 定位矩陣_
  
 因此，我們獲得了 36 種雙手繞環的位置組合。此圖表中的每個群組代表了一個簡單繞環組合的小「家族」。讓我們嘗試列出這些組合、進行分析，並為尚未命名的組合命名。
@@ -139,7 +139,7 @@ _圖 4. 定位矩陣_
 
 至此，我們已識別出**在身體十字**（body cross）範圍內所有可能進行繞環（reels）的手部位置。接下來，我們將探討這些組合在**時序**（timing）以及 poi 相對方向上的運作方式。
 
-![圖 5. 雙手繞環的分類總表](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FPpBKJ9UhJVoboIeWqGA6%252FFig%25205.png%3Falt%3Dmedia%26token%3D88a3714d-2edb-43dc-8de2-8d0daadf8c8a&width=768&dpr=3&quality=100&sign=cf1362ed&sv=2)\\
+![圖 5. 雙手繞環的分類總表](/articles/body-tracing-framework/fig-05.png)\\
 _圖 5. 雙手繞環的分類總表_
 
 ### Reels 的時序
@@ -155,19 +155,19 @@ _圖 5. 雙手繞環的分類總表_
 
 當 poi 在固定手部位置進行單純旋轉時，其完整運動週期由一次完整旋轉構成，其中包含兩個半拍。我們可以根據這項資訊建立一個時間軸圖，用以抽象表示 poi 從頂部位置（第一個半拍）移動到底部位置（第二個半拍），再返回頂部的運動過程（圖 6）。
 
-![圖 6. poi 圓周運動的拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FaAIIKpkec6YzmbfAW4Ff%252FFig%25206.png%3Falt%3Dmedia%26token%3D2fdf8273-0f6d-45d6-87a3-6c88c53c6d99&width=768&dpr=3&quality=100&sign=16931536&sv=2)\\
+![圖 6. poi 圓周運動的拍點圖](/articles/body-tracing-framework/fig-06.png)\\
 _圖 6. poi 圓周運動的拍點圖_
 
 > 在這樣的側面投影中，poi 的精確運動圖表應類似於正弦波，在頂部和底部點，poi 會穿過拍點參考點。然而，為了視覺上的簡便，從現在起，我們將以直線連接各個拍點。
 
 產生的**拍點圖**（beat graph）對兩顆 poi 而言將完全相同。因此，若我們從相同位置開始轉動兩顆 poi，其圖表將會完全重疊：這被稱為 Together Time（同步時序），其拍點圖呈**一比一**對齊（圖 7）。
 
-![圖 7. 兩顆 poi 進行圓周同步運動之拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252F09JX69851sh9iOljDiUP%252FFig%25207.png%3Falt%3Dmedia%26token%3D103cfb6e-24b1-4981-a436-6685eb0d69dd&width=768&dpr=3&quality=100&sign=90c3648&sv=2)\\
+![圖 7. 兩顆 poi 進行圓周同步運動之拍點圖](/articles/body-tracing-framework/fig-07.png)\\
 _圖 7. 兩顆 poi 進行圓周同步運動之拍點圖_
 
 接著，我們可以將第二顆 poi 的起始點偏移半拍，使一顆 poi 從頂部位置開始，另一顆則從底部開始。在這種情況下，兩者的圖表將完全相反——這被稱為 Split Time（錯拍時序），其拍點圖相對於 poi 的完整運動週期偏移了二分之一（圖 8）。
 
-![圖 8. 兩顆 poi 進行圓周錯拍運動之拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FdyYyMl94iB0lreg3zkIp%252FFig%25208.png%3Falt%3Dmedia%26token%3D41369909-909a-4edd-9c6c-c07e9e3ef296&width=768&dpr=3&quality=100&sign=932a95de&sv=2)\\
+![圖 8. 兩顆 poi 進行圓周錯拍運動之拍點圖](/articles/body-tracing-framework/fig-08.png)\\
 _圖 8. 兩顆 poi 進行圓周錯拍運動之拍點圖_
 
 由於一個完整週期中只有兩個半拍，第二顆 poi 的圖表再偏移半拍，就會回到與第一顆對齊的位置。因此，我們可以清楚地看到，對於單拍 poi 動作，僅存在兩種時序（timing）類型：
@@ -200,12 +200,12 @@ _圖 8. 兩顆 poi 進行圓周錯拍運動之拍點圖_
 
 poi 在身前繞行一圈，隨後在身後繞行一圈。在每一圈中，poi 會經過兩個代表半拍的參考點（即圓圈的底部與頂部位置）。poi 從一個平面轉換到另一個平面的位置稱為**轉換點**（transition point）。
 
-![圖 9. 牆面投影中的肩上與肩下繞環](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FBI3TydRzIrB0P21a4odj%252FFig%25209.png%3Falt%3Dmedia%26token%3Da564cf67-b36b-4a2e-93f9-1467b4646146&width=768&dpr=3&quality=100&sign=8e56778&sv=2)\\
+![圖 9. 牆面投影中的肩上與肩下繞環](/articles/body-tracing-framework/fig-09.png)\\
 _圖 9. 牆面投影中的肩上與肩下繞環_
 
 讓我們以右手在同側肩膀下方進行的 reel 為例，在拍點圖（beat graph）上建立一個最清晰的身體投影。想像我們從後方觀察 poi 舞者，並將拍點圖的方向轉為垂直，使我們能沿著時間軸由上而下移動（圖 10）。
 
-![圖 10. 單顆 poi 的繞環軌跡如何投影成拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252F4GbNstOsVZAhmQgLHi52%252FFig%252010.png%3Falt%3Dmedia%26token%3D6a7bba90-a6dd-443b-8593-ba40bb504b99&width=768&dpr=3&quality=100&sign=e9e2a59&sv=2)\\
+![圖 10. 單顆 poi 的繞環軌跡如何投影成拍點圖](/articles/body-tracing-framework/fig-10.png)\\
 _圖 10. 單顆 poi 的繞環軌跡如何投影成拍點圖_
 
 為了將前平面與後平面的旋轉區分到不同的軸線上，我們將 poi 的圓形軌跡描繪成大小不同的圓圈。
@@ -218,7 +218,7 @@ _圖 10. 單顆 poi 的繞環軌跡如何投影成拍點圖_
 
 只需將右手圖表移動到左側，我們就能得到右手在對向（左側）進行 reel 動作的圖表。同樣地，藉由加入左手在其自身側的圖表，我們可以描繪出左側二拍 weave 的圖表；而透過沿時間軸偏移右手的拍點圖，我們可以建立 weave 的四種時序類型（圖 11）。預想下一步，我們也加入 H 軸（高位：肩膀上方的位置），這在稍後將會提及。
 
-![圖 11. 左側低位編織的四種時序拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FknzPxqF2AlkgUIxlU7KB%252FFig%252011.png%3Falt%3Dmedia%26token%3Dd58cfbe3-378e-4fe4-abad-518c36b98efe&width=768&dpr=3&quality=100&sign=9770ee18&sv=2)\\
+![圖 11. 左側低位編織的四種時序拍點圖](/articles/body-tracing-framework/fig-11.png)\\
 _圖 11. 左側低位編織的四種時序拍點圖_
 
 從生成的圖表可以清楚看出，其中兩種時序類型（第一種與第三種）在形式上是獨一無二的，而另外兩種則互為鏡像。理論上，鏡像副本屬於獨立的時序類型，但在實務操作中，它們是原理相同但領先手不同的動作。
@@ -241,7 +241,7 @@ _圖 11. 左側低位編織的四種時序拍點圖_
 
 圖 11 和圖 12 的各個小圖旁，標示了可搭配的 poi 時序與方向縮寫。
 
-![圖 12. 下風車（lower mill）之拍點圖（Beat graphs）](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FP1wA4WjSLLhJVBZhGhzQ%252FFig%252012.png%3Falt%3Dmedia%26token%3D377213f1-5cc2-4de9-8653-966f53a0ed64&width=768&dpr=3&quality=100&sign=f31255c9&sv=2)\\
+![圖 12. 下風車（lower mill）之拍點圖（Beat graphs）](/articles/body-tracing-framework/fig-12.png)\\
 _圖 12. 下風車（lower mill）之拍點圖（Beat graphs）_
 
 以同樣的方式，我們只需將每隻手的圖表描繪在各自的一側，即可繪製出**風車**（mill）時序圖（圖 12）。
@@ -266,17 +266,17 @@ _圖 12. 下風車（lower mill）之拍點圖（Beat graphs）_
 
 在同側或在對側前方進行的繞環圖形，以對應手的顏色實線表示，繪製於中心軸與側軸之間：肩下位置（1, 2）標示為「L」，肩上位置（4, 5）標示為「H」。在背後或頭後進行的繞環，則以虛線表示：背後位置（3）繪製於中心軸與「L」軸之間，頭後位置（6）則繪製於中心軸與「H」軸之間。
 
-![圖 13. 繞環在 6 種可能位置的圖表](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FzXycWWCKrgr9cngripbw%252FFig%252013.png%3Falt%3Dmedia%26token%3D05733f5c-ef2d-4ef8-b9e0-0680a0d1d38b&width=768&dpr=3&quality=100&sign=37612f34&sv=2)\\
+![圖 13. 繞環在 6 種可能位置的圖表](/articles/body-tracing-framework/fig-13.png)\\
 _圖 13. 繞環在 6 種可能位置的圖表_
 
 為了更易於理解此圖形系統，您可以想像從俯視視角觀察人體，其中較靠近視點的高位軸線在外部顯得較寬，而較遠的低位軸線則較靠近內部的中心（圖 14）。
 
-![圖 14. 從上方理解拍點圖的軸線配置](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FO0ygFZgbV4IO4KzZvIO5%252FFig%252014.png%3Falt%3Dmedia%26token%3D77ff0e60-4815-4363-bc57-954300e796a9&width=768&dpr=3&quality=100&sign=fcbee5ac&sv=2)\\
+![圖 14. 從上方理解拍點圖的軸線配置](/articles/body-tracing-framework/fig-14.png)\\
 _圖 14. 從上方理解拍點圖的軸線配置_
 
 以下為拍點圖（圖 15）中顯示的幾種不同繞環組合範例：
 
-![圖 15. 不同編織（weaves）與風車（mills）動作的拍點圖示例](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FcOxRKHf83y4KWhhP731X%252FFig%252015.png%3Falt%3Dmedia%26token%3Df163d271-a932-4d21-a722-42074cffa598&width=768&dpr=3&quality=100&sign=f6a01230&sv=2)\\
+![圖 15. 不同編織（weaves）與風車（mills）動作的拍點圖示例](/articles/body-tracing-framework/fig-15.png)\\
 _圖 15. 不同編織（weaves）與風車（mills）動作的拍點圖示例_
 
 #### 拍點圖的價值與目的
@@ -323,7 +323,7 @@ _圖 15. 不同編織（weaves）與風車（mills）動作的拍點圖示例_
 
 讓我們再次從上方觀察繞環（圖 16）。
 
-![圖 16. 三個層級的繞環（reel）組合](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FNi7hR0hUngyzAsxVUJN2%252FFig%252016.png%3Falt%3Dmedia%26token%3D2b21c321-6cc7-445c-bebd-7c1e95fb62e4&width=768&dpr=3&quality=100&sign=58d6c49f&sv=2)\\
+![圖 16. 三個層級的繞環（reel）組合](/articles/body-tracing-framework/fig-16.png)\\
 _圖 16. 三個層級的繞環（reel）組合_
 
 在兩側進行、由雙手操作的兩個繞環組合，已有一個廣為人知名稱：**腰繞**（waist wrap）。我們將移除對特定身體部位的指涉，僅使用「纏繞」（wrap）一詞，作為兩個相鄰繞環直接組合且無額外旋轉的通用名稱。
@@ -344,7 +344,7 @@ _圖 16. 三個層級的繞環（reel）組合_
 
 讓我們觀察當相鄰的繞環（reels）在沒有額外旋轉的情況下結合成單一動作時的 poi 軌跡（圖 17）。我們得到一個持續三拍（6 步）且沒有空轉的迴圈軌跡，其中前方平面的圓圈由兩個繞環共用。正是這種 poi 形成此類迴圈的動作，我們將其稱為纏繞（wraps）。
 
-![圖 17. 單顆 poi 的纏繞軌跡](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FVhGcWdGhLyrhSbz5lDbB%252FFig%252017.png%3Falt%3Dmedia%26token%3D4463b41d-b5f7-4d5d-ae14-5d7323eedbfc&width=768&dpr=3&quality=100&sign=7eaa7d6b&sv=2)\\
+![圖 17. 單顆 poi 的纏繞軌跡](/articles/body-tracing-framework/fig-17.png)\\
 _圖 17. 單顆 poi 的纏繞軌跡_
 
 （為了清楚呈現軌跡，後平面的旋轉圈畫得較小。）
@@ -355,26 +355,26 @@ _圖 17. 單顆 poi 的纏繞軌跡_
 
 在單個 poi 可執行的六個 reel 位置中，共有八種可能的配對（圖 18）。其他的雙重組合要麼因關節限制而無法達成，要麼需要透過額外的旋轉進行轉換。
 
-![圖 18. 單手 poi 纏繞位置的變體](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FBpXFVt2v9s07duqEWT8v%252FFig%252018.png%3Falt%3Dmedia%26token%3D4224ac1d-6acd-4aba-80f0-082c3c3b2553&width=768&dpr=3&quality=100&sign=1d4bf259&sv=2)\\
+![圖 18. 單手 poi 纏繞位置的變體](/articles/body-tracing-framework/fig-18.png)\\
 _圖 18. 單手 poi 纏繞位置的變體_
 
 根據我們所知的原理，讓我們透過將對稱組合依相似性進行歸類，建立一個**定位矩陣**（圖 19）。
 
 如同編織（weaves）一般，我們可以看到一對互為鏡像的半非對稱群組，這代表了以兩種鏡像版本呈現的同一種動作類型。
 
-![圖 19. 纏繞動作（wraps）之定位矩陣，並標示出相似性群組](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FdO27dw7ab0kl0jjiVZOf%252FFig%252019.png%3Falt%3Dmedia%26token%3Da4fe2d55-4dd3-4b54-baa1-08d0be50b37d&width=768&dpr=3&quality=100&sign=860d2e30&sv=2)\\
+![圖 19. 纏繞動作（wraps）之定位矩陣，並標示出相似性群組](/articles/body-tracing-framework/fig-19.png)\\
 _圖 19. 纏繞動作（wraps）之定位矩陣，並標示出相似性群組_
 
 > 經仔細檢視，我們可以發現大多數的組合都是非對稱的。從學習效率的角度來看，任何非對稱纏繞（wraps）皆可被視為從兩個對稱纏繞分別取左半和右半組合而成。例如，對稱纏繞（假設為 AA 與 BB）可以將其各自的一半進行組合，從而產生非對稱纏繞（分別為 AB 與 BA）（圖 20）。
 
-![圖 20. 以對稱纏繞的左右半部組成非對稱纏繞](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FEuV80dobR0mqkr9PYT6w%252FFig%252020.png%3Falt%3Dmedia%26token%3D7a1963c1-463a-4038-afe1-b7045117a237&width=768&dpr=3&quality=100&sign=83954ed1&sv=2)\\
+![圖 20. 以對稱纏繞的左右半部組成非對稱纏繞](/articles/body-tracing-framework/fig-20.png)\\
 _圖 20. 以對稱纏繞的左右半部組成非對稱纏繞_
 
 > 因此，我們可以假設掌握所有對稱纏繞（symmetrical wraps）將能提供最全面的技能組合。因此，非對稱組合在系統中可被視為次要，且並非初步學習的必要內容。
 
 讓我們將產生的纏繞群組列於表中，並為其命名以便進一步分析（圖 21）。
 
-![圖 21. 纏繞技（wraps）總表](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FfzWTfggEhmMvhsQ6RGpD%252FFig%252021.png%3Falt%3Dmedia%26token%3D5686c95b-76d2-456c-9c80-30ae1658f8a6&width=768&dpr=3&quality=100&sign=64737e28&sv=2)\\
+![圖 21. 纏繞技（wraps）總表](/articles/body-tracing-framework/fig-21.png)\\
 _圖 21. 纏繞技（wraps）總表_
 
 讓我們深入探討每一組纏繞動作（wraps）：
@@ -394,15 +394,15 @@ _圖 21. 纏繞技（wraps）總表_
 在一個包含 3 拍的完整週期中，wrap 完成了 6 個半拍步驟。
 讓我們回到先前用於描繪 wrap 中 poi 軌跡的圖示（圖 22）。透過此視覺化方式，我們可以建立一個清晰的拍點圖（beat graph）垂直投影，並將其鏡射以呈現背面視圖（圖 23）。
 
-![圖 22. 單 poi 纏繞（wrap）中的 poi 運動圖解](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FFLzFdBMi2DPowLKA9ZmH%252FFig%252022.png%3Falt%3Dmedia%26token%3Dcba3464a-5acf-48de-aae3-fb3996ec4206&width=768&dpr=3&quality=100&sign=91c4cc94&sv=2)\\
+![圖 22. 單 poi 纏繞（wrap）中的 poi 運動圖解](/articles/body-tracing-framework/fig-22.png)\\
 _圖 22. 單 poi 纏繞（wrap）中的 poi 運動圖解_
 
-![圖 23. 單 poi 纏繞（wrap）在拍點圖（beat graph）上的投影](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252Fj2XdCmiAEaXExlvxZTBK%252FFig%252023.png%3Falt%3Dmedia%26token%3D5023484c-f639-400f-9175-ffeeb28c86e1&width=768&dpr=3&quality=100&sign=8bce8df6&sv=2)\\
+![圖 23. 單 poi 纏繞（wrap）在拍點圖（beat graph）上的投影](/articles/body-tracing-framework/fig-23.png)\\
 _圖 23. 單 poi 纏繞（wrap）在拍點圖（beat graph）上的投影_
 
 以**低位纏繞**（lower wrap）為例，讓我們比較雙手在相同相位下的圖表；透過平移右手圖表，我們可得出 6 種**纏繞時序**（wrap timings）類型（圖 24）。
 
-![圖 24. 低位纏繞的時序拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FGFu6xy62no5tDX1VpWsf%252FFig%252024.png%3Falt%3Dmedia%26token%3Df320dc0d-cbc7-4f1f-8f35-6055de98bb2c&width=768&dpr=3&quality=100&sign=c9c3e3d6&sv=2)\\
+![圖 24. 低位纏繞的時序拍點圖](/articles/body-tracing-framework/fig-24.png)\\
 _圖 24. 低位纏繞的時序拍點圖_
 
 與編織圖（weave graphs）相似，我們可以看到在 6 種纏繞時序（wrap timings）中，實際上只有 4 種是獨特的（1/1、1/6、2/6、3/6），而最後 2 種（4/6、5/6）則是現有時序由另一隻手導引的鏡像副本。
@@ -421,22 +421,22 @@ _圖 24. 低位纏繞的時序拍點圖_
 
 若要尋找纏繞圖表與編織圖表形式上的平行關係，應注意其個別細節。例如，在半封閉纏繞中，可以觀察到與對衝編織（counter weave）完全相同的重複片段，而此觀察是絕對正確的（圖 25）。半封閉纏繞確實包含對衝編織，這在圖表中清晰可見。
 
-![圖 25. 半封閉纏繞（half-closed wrap）拍點圖上的對衝編織（counter weave）片段](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FdFAGQUFdZSO3fyiOXolM%252FFig%252025.png%3Falt%3Dmedia%26token%3Dc89c384d-2547-4d97-bd75-b7f87b6ac4c8&width=768&dpr=3&quality=100&sign=7c3927ab&sv=2)\\
+![圖 25. 半封閉纏繞（half-closed wrap）拍點圖上的對衝編織（counter weave）片段](/articles/body-tracing-framework/fig-25.png)\\
 _圖 25. 半封閉纏繞（half-closed wrap）拍點圖上的對衝編織（counter weave）片段_
 
 回到俯視圖，讓我們思考纏繞（wraps）在不同位置下的拍點圖（beat graphs）呈現方式（圖 26）。
 
-![圖 26. 不同位置的纏繞拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FFke6V0oG5KTv431osClO%252FFig%252026.png%3Falt%3Dmedia%26token%3Dd7950868-7d19-463b-abed-ced6570e39ad&width=768&dpr=3&quality=100&sign=d172d714&sv=2)\\
+![圖 26. 不同位置的纏繞拍點圖](/articles/body-tracing-framework/fig-26.png)\\
 _圖 26. 不同位置的纏繞拍點圖_
 
 例如，讓我們建構**背後低位纏繞**（lower wraps behind the back）的時序圖（Fig. 27）。
 
-![圖 27. 背後低位纏繞（lower back wraps）之拍點圖（Beat graphs）](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252Fy7yAa9J2gmt4pWjJid1d%252FFig%252027.png%3Falt%3Dmedia%26token%3Da3cc2972-3292-411d-a201-d8d6a923d3ab&width=768&dpr=3&quality=100&sign=7a77ec90&sv=2)\\
+![圖 27. 背後低位纏繞（lower back wraps）之拍點圖（Beat graphs）](/articles/body-tracing-framework/fig-27.png)\\
 _圖 27. 背後低位纏繞（lower back wraps）之拍點圖（Beat graphs）_
 
 更具體的是 D 型纏繞（D-wrap），其時序（timings）的分布有所不同，這可以從其名稱的變化中看出（圖 28）。
 
-![圖 28. D 型纏繞的拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FDE0HJeFSO1x7CX72meOp%252FFig%252028.png%3Falt%3Dmedia%26token%3D433e3dd1-be9b-4b68-bd1c-b8f981c16bcb&width=768&dpr=3&quality=100&sign=e9f9119a&sv=2)\\
+![圖 28. D 型纏繞的拍點圖](/articles/body-tracing-framework/fig-28.png)\\
 _圖 28. D 型纏繞的拍點圖_
 
 和前面從編織改成風車的情況一樣，雙手分處身體兩側，因此儘管圖表外觀相似，各圖對應的手部時序卻不同。因此，「**封閉時序**」（closed timing）轉變為「**開放時序**」（open timing），此時雙手始終位於身體兩側且互不靠近。「半開放式」與「半封閉式」時序互換了位置，而「**連動時序**」（linked timing）則保持不變。
@@ -447,45 +447,45 @@ _圖 28. D 型纏繞的拍點圖_
 
 透過使用不同的軸線與標記法，可以描繪出任何纏繞（wraps）的圖表（圖 29）：
 
-![圖 29. 各種纏繞圖表（wrap graphs）之示意圖範例](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252Fy17MjEZax4RKhS3gFAir%252FFig%252029.png%3Falt%3Dmedia%26token%3D72b75233-3518-4103-9133-18997f29835a&width=768&dpr=3&quality=100&sign=28939f7e&sv=2)\\
+![圖 29. 各種纏繞圖表（wrap graphs）之示意圖範例](/articles/body-tracing-framework/fig-29.png)\\
 _圖 29. 各種纏繞圖表（wrap graphs）之示意圖範例_
 
 #### 垂直纏繞的拍點圖
 
 垂直纏繞的描繪較為複雜，應分開進行檢視。以右手在同側進行、poi 向外旋轉的垂直纏繞為例（圖 30）。
 
-![圖 30. 右手垂直纏繞（vertical wrap）的示意軌跡](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FptvyW8NxUSSY7Fvff99J%252FFig%252030.png%3Falt%3Dmedia%26token%3D194065f2-a7db-4986-8506-845d467b3594&width=768&dpr=3&quality=100&sign=93e71b41&sv=2)\\
+![圖 30. 右手垂直纏繞（vertical wrap）的示意軌跡](/articles/body-tracing-framework/fig-30.png)\\
 _圖 30. 右手垂直纏繞（vertical wrap）的示意軌跡_
 
 我們將展開背面視角的示意軌跡，並為了清晰起見對其進行變形處理，使所有**拍點參考點**（beat reference points）皆與其各自的軸線對齊（圖 31）。
 
 如圖表所示，**垂直纏繞**（vertical wrap）在保持相同拍數的同時，其結構與其他纏繞方式不同。拍點依序分布在同一側的三條軸上，前平面、肩上和肩下各記錄兩個拍點，相隔半拍。
 
-![圖 31. 向外旋轉的垂直纏繞軌跡與拍點軸](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FyRwrum5liw5hRonCd1nV%252FFig%252031.png%3Falt%3Dmedia%26token%3Dbbb737f0-b866-43a1-9fa5-f81641a0f8a2&width=768&dpr=3&quality=100&sign=32d06a4b&sv=2)\\
+![圖 31. 向外旋轉的垂直纏繞軌跡與拍點軸](/articles/body-tracing-framework/fig-31.png)\\
 _圖 31. 向外旋轉的垂直纏繞軌跡與拍點軸_
 
 **垂直纏繞圖表**（vertical wrap graphs）的核心特徵在於其沿時間軸的不對稱性，這意味著每張圖表僅對應一種特定的 poi 方向。因此，必須針對所有 poi 方向及其組合分別建立獨立的圖表。
 
 讓我們檢視單手 poi（右手）在所有方向上的垂直纏繞圖表，並回到俯視圖（圖 32）。
 
-![圖 32. 右手於所有方向之垂直纏繞（vertical wraps）拍點圖（Beat graphs）](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252F3B5VoeQnayQCVvRkyeQ8%252FFig%252032.png%3Falt%3Dmedia%26token%3Da632fd0d-8626-426e-97d4-5a1a82bd2ed2&width=768&dpr=3&quality=100&sign=899db35d&sv=2)\\
+![圖 32. 右手於所有方向之垂直纏繞（vertical wraps）拍點圖（Beat graphs）](/articles/body-tracing-framework/fig-32.png)\\
 _圖 32. 右手於所有方向之垂直纏繞（vertical wraps）拍點圖（Beat graphs）_
 
 現在，我們將為雙手向外旋轉 poi 的垂直纏繞（vertical wraps）繪製圖表（圖 33）。
 
-![圖 33. 兩顆 poi 各自向外旋轉的平行垂直纏繞時序](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FyzTdmcAflTptRXe9Tua3%252FFig%252033.png%3Falt%3Dmedia%26token%3D3f700ab7-b0b0-406f-8166-20b7c5e94443&width=768&dpr=3&quality=100&sign=8d5fb0a7&sv=2)\\
+![圖 33. 兩顆 poi 各自向外旋轉的平行垂直纏繞時序](/articles/body-tracing-framework/fig-33.png)\\
 _圖 33. 兩顆 poi 各自向外旋轉的平行垂直纏繞時序_
 
 同樣地，我們可以為同向旋轉的 poi 繪製圖表（圖 34），其中一隻手的圖表將呈垂直鏡像。
 
 有趣的是，在半開放時序（half-open timing）下的同向平行垂直纏繞，是教學中最受歡迎的初學者招式之一：追日（chase the sun）。
 
-![圖 34. 兩顆 poi 同向逆時針旋轉的平行垂直纏繞時序](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FssYrHeHstO7CsuSMezvf%252FFig%252034.png%3Falt%3Dmedia%26token%3D40c2fb20-0409-43b6-95e9-66a6e5f96ae3&width=768&dpr=3&quality=100&sign=ddf6802f&sv=2)\\
+![圖 34. 兩顆 poi 同向逆時針旋轉的平行垂直纏繞時序](/articles/body-tracing-framework/fig-34.png)\\
 _圖 34. 兩顆 poi 同向逆時針旋轉的平行垂直纏繞時序_
 
 同樣地，我們可以針對左側兩顆 poi 各自向外、彼此反向旋轉的垂直纏繞（vertical wraps）建立圖表（圖 35）。
 
-![圖 35. 左側垂直纏繞時序（兩顆 poi 各自向外旋轉）](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FP7WMk0DcdXKqTVld24jz%252FFig%252035.png%3Falt%3Dmedia%26token%3Db96e95a0-2d4f-4266-bc2a-035018c87c67&width=768&dpr=3&quality=100&sign=3356ec74&sv=2)\\
+![圖 35. 左側垂直纏繞時序（兩顆 poi 各自向外旋轉）](/articles/body-tracing-framework/fig-35.png)\\
 _圖 35. 左側垂直纏繞時序（兩顆 poi 各自向外旋轉）_
 
 ### 纏繞小結
@@ -508,7 +508,7 @@ _圖 35. 左側垂直纏繞時序（兩顆 poi 各自向外旋轉）_
 
 在單一序列中結合三個繞環（reels）且不增加額外旋轉的組合稱為 Cosmo。遵循熟悉的模式，讓我們從位置圖開始拆解所有可能的組合。我們將分別為每隻手建立在單一序列中所有可能的三繞環組合圖表（圖 36）。
 
-![圖 36. 單手 Cosmo 位置的變體](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252F7U49Pq3XYphLQTn7o86a%252FFig%252036.png%3Falt%3Dmedia%26token%3Dcb9abdad-f987-49a3-8f16-5c37319f4cc6&width=768&dpr=3&quality=100&sign=28698917&sv=2)\\
+![圖 36. 單手 Cosmo 位置的變體](/articles/body-tracing-framework/fig-36.png)\\
 _圖 36. 單手 Cosmo 位置的變體_
 
 您可能會注意到，「⭘」位置總是與「━」位置相對。這是我們身體的自然限制——若不經過同側且同高度的繞環（reel），我們便無法進入或離開背後的繞環。
@@ -517,10 +517,10 @@ _圖 36. 單手 Cosmo 位置的變體_
 
 接下來，我們將建構雙手的**組合矩陣**（圖 37），按相似性對所有對稱組合進行歸類，並列出產生的組合群組（圖 38）。
 
-![圖 37. Cosmo 位置矩陣](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FtHFpoaXN02XmyyUJcayu%252FFig%252037.png%3Falt%3Dmedia%26token%3Da712e1e8-a844-4998-aecb-8578bf75674a&width=768&dpr=3&quality=100&sign=9110bb33&sv=2)\\
+![圖 37. Cosmo 位置矩陣](/articles/body-tracing-framework/fig-37.png)\\
 _圖 37. Cosmo 位置矩陣_
 
-![圖 38. Cosmo 位置摘要表](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252F3SUXDHoIdz4CCwN92jsv%252FFig%252038.png%3Falt%3Dmedia%26token%3D268cb796-9ab2-4710-9569-b90440ced19a&width=768&dpr=3&quality=100&sign=f612579e&sv=2)\\
+![圖 38. Cosmo 位置摘要表](/articles/body-tracing-framework/fig-38.png)\\
 _圖 38. Cosmo 位置摘要表_
 
 讓我們更詳細地檢視不同的類型：
@@ -537,15 +537,15 @@ _圖 38. Cosmo 位置摘要表_
 
 以此形式，我們可以將所有步點繪製在拍點圖（beat graph）上，反映出背面視角的軌跡（圖 40）。
 
-![圖 39. 單 poi Cosmo 中的 poi 運動圖解](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FHeUNxnbZk4OFEsWRmlzI%252FFig%252039.png%3Falt%3Dmedia%26token%3D285dd14b-f0cc-40b8-8b1c-50fafe2b7544&width=768&dpr=3&quality=100&sign=5868f9b5&sv=2)\\
+![圖 39. 單 poi Cosmo 中的 poi 運動圖解](/articles/body-tracing-framework/fig-39.png)\\
 _圖 39. 單 poi Cosmo 中的 poi 運動圖解_
 
-![圖 40. 單顆 poi 的 Cosmo 軌跡投影成拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252Fgm6EJ6ov0yFGccTy3Yyw%252FFig%252040.png%3Falt%3Dmedia%26token%3De79df64e-0093-4b8b-acf7-7b5e0a43c819&width=768&dpr=3&quality=100&sign=1b423891&sv=2)\\
+![圖 40. 單顆 poi 的 Cosmo 軌跡投影成拍點圖](/articles/body-tracing-framework/fig-40.png)\\
 _圖 40. 單顆 poi 的 Cosmo 軌跡投影成拍點圖_
 
 為了更深入理解此投影在軸線上是如何運作的，讓我們從上方俯瞰 Cosmo（圖 41）。
 
-![圖 41. 單顆 poi 的 Cosmo 拍點圖投影（俯視）](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FRkKfr7TupzSReeu3O5W0%252FFig%252041.png%3Falt%3Dmedia%26token%3D4a38ac4c-3d49-4897-adc5-e6c06b6f984d&width=768&dpr=3&quality=100&sign=64aa4d89&sv=2)\\
+![圖 41. 單顆 poi 的 Cosmo 拍點圖投影（俯視）](/articles/body-tracing-framework/fig-41.png)\\
 _圖 41. 單顆 poi 的 Cosmo 拍點圖投影（俯視）_
 
 您可以立即注意到一種視覺化 poi 繞身體運動的新方式，表現為連接中心軸上各點的曲線。
@@ -554,12 +554,12 @@ _圖 41. 單顆 poi 的 Cosmo 拍點圖投影（俯視）_
 
 利用我們已經熟悉的原理，我們可以描繪其他類型的 Cosmo（圖 42）。
 
-![圖 42. 單手不同 Cosmo 位置之示意圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252F64l1gwabPpL4ntAJ6JXk%252FFig%252042.png%3Falt%3Dmedia%26token%3D0a5273cd-1336-4b7a-affe-9f5ae4410db8&width=768&dpr=3&quality=100&sign=dc689e5e&sv=2)\\
+![圖 42. 單手不同 Cosmo 位置之示意圖](/articles/body-tracing-framework/fig-42.png)\\
 _圖 42. 單手不同 Cosmo 位置之示意圖_
 
 例如，讓我們將低位 Cosmo 中雙手的圖表重疊，並透過移動右手圖表，建立出 Cosmo 所有八種時序變體的圖表（圖 43）。
 
-![圖 43. 低位 Cosmo 的時序拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FZ1Ft975rvSbIk4rL73bd%252FFig%252043.png%3Falt%3Dmedia%26token%3D5fe052e4-34f1-4edf-891f-9cdcd066aa8a&width=768&dpr=3&quality=100&sign=c23ceb30&sv=2)\\
+![圖 43. 低位 Cosmo 的時序拍點圖](/articles/body-tracing-framework/fig-43.png)\\
 _圖 43. 低位 Cosmo 的時序拍點圖_
 
 從圖表中我們可以看到，Cosmo 共有 5 種獨特的時序變體。其中兩種（8/8 與 4/8）是對稱的，而另外三種（1/8、2/8 與 3/8）則是非對稱的，並與另一隻手領先的鏡像版本（5/8、6/8、7/8）相對應。每一種 Cosmo 也對應一組可用於執行該動作的時序／方向組合。此列表中的開放 Cosmo（Opened Cosmo）即是大家最熟悉的經典 Cosmo。
@@ -568,7 +568,7 @@ _圖 43. 低位 Cosmo 的時序拍點圖_
 
 利用其他軸線，我們可以為其他類型的 Cosmo 建立圖表，例如高對角線 Cosmo（圖 44）。
 
-![圖 44. 上對角線 Cosmo 時序變體的拍點圖（Beat graphs）](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FTHIVffU060rdqbaY2Yc5%252FFig%252044.png%3Falt%3Dmedia%26token%3D7c654cfe-04f9-4422-9f1b-aa6e625e239c&width=768&dpr=3&quality=100&sign=eb3c9d07&sv=2)\\
+![圖 44. 上對角線 Cosmo 時序變體的拍點圖（Beat graphs）](/articles/body-tracing-framework/fig-44.png)\\
 _圖 44. 上對角線 Cosmo 時序變體的拍點圖（Beat graphs）_
 
 #### 垂直 Cosmo 的拍點圖
@@ -577,25 +577,25 @@ _圖 44. 上對角線 Cosmo 時序變體的拍點圖（Beat graphs）_
 
 為了清晰起見，我們以右手進行低位垂直 Cosmo 為例（圖 45），繪製 poi 的運動軌跡並建立其圖表（圖 46）。
 
-![圖 45. 單 poi 垂直 Cosmo 中的 poi 運動示意圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FkupkpkmvIpoREWa28PMo%252FFig%252045.png%3Falt%3Dmedia%26token%3Dec620d60-80ed-491f-a778-6f170cdd64f6&width=768&dpr=3&quality=100&sign=84675bfd&sv=2)\\
+![圖 45. 單 poi 垂直 Cosmo 中的 poi 運動示意圖](/articles/body-tracing-framework/fig-45.png)\\
 _圖 45. 單 poi 垂直 Cosmo 中的 poi 運動示意圖_
 
-![圖 46. 單顆 poi 的垂直 Cosmo 軌跡投影成拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FNZ7R8I2Se6asTxQho3Lg%252FFig%252046.png%3Falt%3Dmedia%26token%3D1f6552ac-bbbd-4f0c-bcb5-fbd5123f8411&width=768&dpr=3&quality=100&sign=34c6f290&sv=2)\\
+![圖 46. 單顆 poi 的垂直 Cosmo 軌跡投影成拍點圖](/articles/body-tracing-framework/fig-46.png)\\
 _圖 46. 單顆 poi 的垂直 Cosmo 軌跡投影成拍點圖_
 
 現在，讓我們考量 poi 的方向，檢視各種垂直 Cosmo 動作的圖表（圖 47）。
 
-![圖 47. 右手在所有方向下的垂直 Cosmo 拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FKcQdqlRpGosTD4oogl9z%252FFig%252047.png%3Falt%3Dmedia%26token%3D4dfe88ea-cae5-417b-bf62-de9f4c71e2ca&width=768&dpr=3&quality=100&sign=bd5da936&sv=2)\\
+![圖 47. 右手在所有方向下的垂直 Cosmo 拍點圖](/articles/body-tracing-framework/fig-47.png)\\
 _圖 47. 右手在所有方向下的垂直 Cosmo 拍點圖_
 
 接下來，我們將以兩顆 poi 各自向外、彼此反向旋轉為例（圖 48），為垂直 Cosmo 的時序變體建立圖表。
 
-![圖 48. 兩顆 poi 各自向外旋轉的垂直 Cosmo 拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FX6pHJDAknE9Kcy5bbTJ9%252FFig%252048.png%3Falt%3Dmedia%26token%3D09c655d5-25a0-4ec8-a066-ac49be658c1e&width=768&dpr=3&quality=100&sign=e794c3aa&sv=2)\\
+![圖 48. 兩顆 poi 各自向外旋轉的垂直 Cosmo 拍點圖](/articles/body-tracing-framework/fig-48.png)\\
 _圖 48. 兩顆 poi 各自向外旋轉的垂直 Cosmo 拍點圖_
 
 同樣地，我們可以繪製相同方向 poi 運動的圖表，在此案例中為逆時針方向（圖 49）。
 
-![圖 49. 兩顆 poi 同向逆時針旋轉的垂直 Cosmo 拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252F085YGnWq3D6AVJkTB1XJ%252FFig%252049.png%3Falt%3Dmedia%26token%3D44640f5c-476d-443f-8e67-22e6ae3a455e&width=768&dpr=3&quality=100&sign=a48da8bb&sv=2)\\
+![圖 49. 兩顆 poi 同向逆時針旋轉的垂直 Cosmo 拍點圖](/articles/body-tracing-framework/fig-49.png)\\
 _圖 49. 兩顆 poi 同向逆時針旋轉的垂直 Cosmo 拍點圖_
 
 ### Cosmo 小結
@@ -665,27 +665,27 @@ _圖 49. 兩顆 poi 同向逆時針旋轉的垂直 Cosmo 拍點圖_
 
 Hyper 的定位對每隻手而言僅限於單一選項，因此定位矩陣如下所示（圖 50）。
 
-![圖 50. Hyper 的定位矩陣](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FqQ2QbsP3SuCHgVywVn8s%252FFig%252050.png%3Falt%3Dmedia%26token%3D74c9e288-d2bf-4c46-87c4-789af32c695e&width=768&dpr=3&quality=100&sign=2a8e3127&sv=2)\\
+![圖 50. Hyper 的定位矩陣](/articles/body-tracing-framework/fig-50.png)\\
 _圖 50. Hyper 的定位矩陣_
 
 讓我們透過繪製 poi 的示意軌跡，進一步觀察其運動週期（圖 51）。如圖所示，Hyper 可被視為在頭部後方增加了一個區段的垂直 Cosmo。我們可以直接以右手為例繪製拍點圖（beat graph）（圖 52）。
 
 該圖表再次呈現垂直不對稱，這意味著必須針對每個 poi 方向建立一組獨立的圖表。
 
-![圖 51. 右手向內方向 Hyper 之示意軌跡](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FTwIap0o32Wqm8SxWu85z%252FFig%252051.png%3Falt%3Dmedia%26token%3D278b248b-492b-4c90-b9c0-03414bb4974a&width=768&dpr=3&quality=100&sign=27487a70&sv=2)\\
+![圖 51. 右手向內方向 Hyper 之示意軌跡](/articles/body-tracing-framework/fig-51.png)\\
 _圖 51. 右手向內方向 Hyper 之示意軌跡_
 
-![圖 52. 右手向內旋轉的 Hyper 拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252F47DTtjjrhc4sj9O4Qtz7%252FFig%252052.png%3Falt%3Dmedia%26token%3D112548f6-744f-4bca-8184-7819edef1e54&width=768&dpr=3&quality=100&sign=90cf569e&sv=2)\\
+![圖 52. 右手向內旋轉的 Hyper 拍點圖](/articles/body-tracing-framework/fig-52.png)\\
 _圖 52. 右手向內旋轉的 Hyper 拍點圖_
 
 Hyper 的一個週期有 10 個半拍，因此可排出 10 種時序。若將更換領先手的鏡像版本合併，共有 6 種不同的時序。
 
 例如，我將提供 poi 反向且各自向內旋轉（圖 53）以及同向逆時針運動（圖 54）的圖表。Hyper 時序的命名系統可能會有所不同，因此我在此不會為這些時序變體命名，僅保留分數偏移值。
 
-![圖 53. 兩顆 poi 各自向內旋轉的 Hyper 拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FzQCIhhqO6MyVKzoQvrRy%252FFig%252053.png%3Falt%3Dmedia%26token%3D5b499a7c-9b9d-4779-a6b4-4328d87b7b2c&width=768&dpr=3&quality=100&sign=cb13babc&sv=2)\\
+![圖 53. 兩顆 poi 各自向內旋轉的 Hyper 拍點圖](/articles/body-tracing-framework/fig-53.png)\\
 _圖 53. 兩顆 poi 各自向內旋轉的 Hyper 拍點圖_
 
-![圖 54. 兩顆 poi 同向逆時針旋轉的 Hyper 拍點圖](https://antispinner.gitbook.io/btf/~gitbook/image?url=https%3A%2F%2F3242591672-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FoDdWGHljmerhnK8y6IQO%252Fuploads%252FDl8fcUB2crbtikA1cJ3f%252FFig%252054.png%3Falt%3Dmedia%26token%3D27ff0f48-fc50-4916-a72b-dc9b83e5d01c&width=768&dpr=3&quality=100&sign=a1fdc109&sv=2)\\
+![圖 54. 兩顆 poi 同向逆時針旋轉的 Hyper 拍點圖](/articles/body-tracing-framework/fig-54.png)\\
 _圖 54. 兩顆 poi 同向逆時針旋轉的 Hyper 拍點圖_
 
 這個週期較長、應用較少的動作，對於有效的訓練計畫而言可能價值不高，但其存在本身便具有趣味性，且無疑會令那些敢於探索它的玩家感到欣喜。`;

@@ -231,7 +231,13 @@ export function ArticleDetailPage({ slug }: { slug: string }) {
               },
               img({ src, alt }) {
                 const safeSrc = getSafeMarkdownUrl(src);
-                return safeSrc ? <img src={safeSrc} alt={alt ?? ""} /> : null;
+                return safeSrc ? (
+                  <img
+                    src={safeSrc}
+                    alt={alt ?? ""}
+                    loading={slug === "body-tracing-framework" ? "lazy" : undefined}
+                  />
+                ) : null;
               },
             }}
           >
