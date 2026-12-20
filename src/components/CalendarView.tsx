@@ -134,7 +134,7 @@ export function CalendarView({ events }: CalendarViewProps) {
     <section className="calendar-section" aria-labelledby="calendar-title">
       <div className="calendar-intro">
         <p className="eyebrow">Fire & Flow Donkey</p>
-        <h2 id="calendar-title">2026 活動日曆</h2>
+        <h2 id="calendar-title">{safeActiveMonth.year} 活動日曆</h2>
         <p>以月曆方式整理火舞社群成發＆活動日期，方便快速掌握密集時段與活動分布。</p>
       </div>
 
@@ -150,8 +150,21 @@ export function CalendarView({ events }: CalendarViewProps) {
             ‹
           </button>
           <div className="calendar-position" aria-live="polite">
-            <strong>{safeActiveMonth.year}.{String(safeActiveMonth.monthIndex + 1).padStart(2, "0")}</strong>
+            <strong>{safeActiveMonth.year}.{String(safeActiveMonth.monthIndex + 1).padStart(2, "0")} ▾</strong>
             <span>{activeMonthIndex + 1} / {months.length}</span>
+            <select
+              aria-label="選擇年份與月份"
+              value={safeActiveMonth.key}
+              onChange={(event) => setActiveMonthKey(event.target.value)}
+            >
+              {Array.from(new Set(months.map((month) => month.year))).map((year) => (
+                <optgroup key={year} label={`${year} 年`}>
+                  {months.filter((month) => month.year === year).map((month) => (
+                    <option key={month.key} value={month.key}>{year} 年 {month.monthIndex + 1} 月</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
           </div>
           <button
             className="calendar-nav"
