@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "FlowDonkey 台灣火舞地圖",
+  "short_name": "FlowDonkey",
+  "lang": "zh-Hant-TW",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffb35f",
+  "theme_color": "#ffb35f",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

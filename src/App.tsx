@@ -1,3 +1,4 @@
+import InstallApp from "./components/InstallApp";
 import { VideosPage } from "./pages/VideosPage";
 import { useEffect, useMemo, useState } from "react";
 import { logoUrl } from "./assets";
@@ -173,6 +174,7 @@ function App() {
     <main className="app-shell">
       <section className="map-section">
         <div className="intro">
+          <InstallApp />
           <div className="site-brand">
             <img
               src={logoUrl}

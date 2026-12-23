@@ -17,3 +17,7 @@ createRoot(document.getElementById("root")!).render(
     {isAdminRoute ? <AdminApp /> : <App />}
   </StrictMode>,
 );
+
+if (import.meta.env.PROD && !isAdminRoute && "serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(console.warn);
+}

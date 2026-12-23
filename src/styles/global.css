@@ -2141,3 +2141,49 @@ a.calendar-event:focus-visible {
   .admin-card__title h2 { font-size: 1.15rem; }
   .admin-actions button { padding-inline: 10px; }
 }
+
+.install-app {
+  display: none;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .install-app {
+    float: right;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    background: #fff0d2;
+    color: #572b16;
+    border: 1px solid #93441d;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+
+.install-guide {
+  width: min(360px, 92vw);
+  padding: 24px;
+  color: #2d2418;
+  background: #fff9ee;
+  border: none;
+  border-radius: 20px;
+}
+
+.install-guide::backdrop { background: #29160488; }
+.install-guide h2 { margin: 0; font-size: 1.25rem; }
+.install-guide ol { padding-left: 1.4em; line-height: 1.7; }
+.install-guide li + li { margin-top: 8px; }
+.install-guide button {
+  width: 100%;
+  min-height: 44px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  background: #92381e;
+  cursor: pointer;
+}
