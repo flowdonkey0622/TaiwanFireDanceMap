@@ -359,6 +359,8 @@ h1 {
 }
 
 .event-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 14px;
   border: 1px solid rgba(61, 53, 42, 0.12);
   border-radius: 8px;
