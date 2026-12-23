@@ -1,3 +1,4 @@
+import { LaunchScreen } from "./components/LaunchScreen";
 import InstallApp from "./components/InstallApp";
 import { VideosPage } from "./pages/VideosPage";
 import { useEffect, useMemo, useState } from "react";
@@ -172,6 +173,7 @@ function App() {
 
   return (
     <main className="app-shell">
+      <LaunchScreen />
       <section className="map-section">
         <div className="intro">
           <InstallApp />

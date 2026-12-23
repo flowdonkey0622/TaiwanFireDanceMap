@@ -1,0 +1,49 @@
+.launch-screen {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .launch-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-content: center;
+    place-items: center;
+    gap: clamp(14px, 4vmin, 22px);
+    pointer-events: none;
+    background: #ffb35f;
+    /* The SVG staffs finish at 1075ms. */
+    --title-start: 1120ms;
+    --title-fade: 400ms;
+    --title-hold: 1000ms;
+    animation: launch-exit 300ms ease-in-out forwards;
+    animation-delay: calc(var(--title-start) + var(--title-fade) + var(--title-hold));
+  }
+
+  .launch-screen img {
+    width: clamp(120px, 39vmin, 200px);
+    height: auto;
+    animation: launch-circle 290ms cubic-bezier(.25,.8,.33,1.25) backwards;
+  }
+
+  .launch-title {
+    color: #403019;
+    font-size: clamp(18px, 5vw, 24px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    animation: launch-title-in var(--title-fade) var(--title-start) ease-out backwards;
+  }
+}
+
+@keyframes launch-title-in {
+  from { opacity: 0; }
+}
+
+@keyframes launch-circle {
+  from { transform: scale(0); }
+}
+
+@keyframes launch-exit {
+  to { opacity: 0; visibility: hidden; }
+}
