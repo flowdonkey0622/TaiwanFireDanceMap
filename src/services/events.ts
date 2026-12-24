@@ -1,3 +1,4 @@
+import { loadRows } from "./loadRows";
 import { normalizeVideo, videoKinds, type Recording } from "./recordings";
 import { supabase } from "../lib/supabase";
 import type { CalendarEventTone, FireDanceEvent } from "../types";
@@ -220,17 +221,16 @@ export async function getManagedEvents(): Promise<ManagedEvent[]> {
     throw new Error("Supabase environment variables are not configured.");
   }
 
-  const { data, error } = await supabase
-    .from("events")
-    .select(
-      "id, title, event_date, end_date, county, venue, type, summary, link, status, club_id, slug, calendar_title, calendar_tone, video_season, video_title, video_date, video_links, clubs(club_name)",
-    )
-    .order("event_date", { ascending: true })
-    .order("title", { ascending: true });
-
-  if (error) {
-    throw error;
-  }
+  const data = await loadRows(
+    supabase
+      .from("events")
+      .select(
+        "id, title, event_date, end_date, county, venue, type, summary, link, status, club_id, slug, calendar_title, calendar_tone, video_season, video_title, video_date, video_links, clubs(club_name)", { count: "exact" }
+      )
+      .order("event_date", { ascending: true })
+      .order("title", { ascending: true })
+      .order("id"),
+  );
 
   return (data ?? []).map(toManagedEvent);
 }
@@ -240,18 +240,17 @@ export async function getPublishedEvents(): Promise<FireDanceEvent[]> {
     throw new Error("Supabase environment variables are not configured.");
   }
 
-  const { data, error } = await supabase
-    .from("events")
-    .select(
-      "id, title, event_date, end_date, county, venue, type, summary, link, status, club_id, slug, calendar_title, calendar_tone, video_season, video_title, video_date, video_links, clubs(club_name)",
-    )
-    .eq("status", "published")
-    .order("event_date", { ascending: true })
-    .order("title", { ascending: true });
-
-  if (error) {
-    throw error;
-  }
+  const data = await loadRows(
+    supabase
+      .from("events")
+      .select(
+        "id, title, event_date, end_date, county, venue, type, summary, link, status, club_id, slug, calendar_title, calendar_tone, video_season, video_title, video_date, video_links, clubs(club_name)", { count: "exact" }
+      )
+      .eq("status", "published")
+      .order("event_date", { ascending: true })
+      .order("title", { ascending: true })
+      .order("id"),
+  );
 
   return (data ?? []).map(toManagedEvent);
 }
@@ -273,7 +272,7 @@ export async function updateEvent(id: string, input: EventInput): Promise<void> 
     throw new Error("Supabase environment variables are not configured.");
   }
 
-  const { error } = await supabase.from("events").update(toEventRow(input)).eq("id", id);
+  const { error } = await supabase.from("events").update(toEventRow(input)).eq("id", id).select("id").single();
 
   if (error) {
     throw error;
@@ -288,7 +287,7 @@ export async function archiveEvent(id: string): Promise<void> {
   const { error } = await supabase
     .from("events")
     .update({ status: "archived" })
-    .eq("id", id);
+    .eq("id", id).select("id").single();
 
   if (error) {
     throw error;

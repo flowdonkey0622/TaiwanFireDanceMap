@@ -1,3 +1,4 @@
+import { loadRows } from "./loadRows";
 import { supabase } from "../lib/supabase";
 import type { OnlineActivity } from "../data/onlineActivities";
 
@@ -175,17 +176,16 @@ export async function getManagedOnlineActivities(): Promise<ManagedOnlineActivit
     throw new Error("Supabase environment variables are not configured.");
   }
 
-  const { data, error } = await supabase
-    .from("online_activities")
-    .select(
-      "id, slug, title, description, period, primary_link_label, primary_link_url, secondary_link_label, secondary_link_url, accent, sort_order, status",
-    )
-    .order("sort_order", { ascending: true })
-    .order("title", { ascending: true });
-
-  if (error) {
-    throw error;
-  }
+  const data = await loadRows(
+    supabase
+      .from("online_activities")
+      .select(
+        "id, slug, title, description, period, primary_link_label, primary_link_url, secondary_link_label, secondary_link_url, accent, sort_order, status", { count: "exact" }
+      )
+      .order("sort_order", { ascending: true })
+      .order("title", { ascending: true })
+      .order("id"),
+  );
 
   return (data ?? []).map(toManagedOnlineActivity);
 }
@@ -195,18 +195,17 @@ export async function getPublishedOnlineActivities(): Promise<OnlineActivity[]> 
     throw new Error("Supabase environment variables are not configured.");
   }
 
-  const { data, error } = await supabase
-    .from("online_activities")
-    .select(
-      "id, slug, title, description, period, primary_link_label, primary_link_url, secondary_link_label, secondary_link_url, accent, sort_order, status",
-    )
-    .eq("status", "published")
-    .order("sort_order", { ascending: true })
-    .order("title", { ascending: true });
-
-  if (error) {
-    throw error;
-  }
+  const data = await loadRows(
+    supabase
+      .from("online_activities")
+      .select(
+        "id, slug, title, description, period, primary_link_label, primary_link_url, secondary_link_label, secondary_link_url, accent, sort_order, status", { count: "exact" }
+      )
+      .eq("status", "published")
+      .order("sort_order", { ascending: true })
+      .order("title", { ascending: true })
+      .order("id"),
+  );
 
   return (data ?? [])
     .map(toPublishedOnlineActivity)
@@ -238,7 +237,7 @@ export async function updateOnlineActivity(
   const { error } = await supabase
     .from("online_activities")
     .update(toOnlineActivityRow(input))
-    .eq("id", id);
+    .eq("id", id).select("id").single();
 
   if (error) {
     throw error;
@@ -253,7 +252,7 @@ export async function archiveOnlineActivity(id: string): Promise<void> {
   const { error } = await supabase
     .from("online_activities")
     .update({ status: "archived" })
-    .eq("id", id);
+    .eq("id", id).select("id").single();
 
   if (error) {
     throw error;

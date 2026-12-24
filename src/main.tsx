@@ -1,11 +1,11 @@
-import { StrictMode } from "react";
+import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
-import { AdminApp } from "./components/AdminApp";
+import { isAdminLocation } from "./lib/routes";
 import App from "./App";
 import "./styles/global.css";
 
-const isAdminRoute =
-  window.location.pathname.endsWith("/admin") || window.location.hash === "#/admin";
+const AdminApp = lazy(async () => ({ default: (await import("./components/AdminApp")).AdminApp }));
+const isAdminRoute = isAdminLocation(window.location);
 
 if (isAdminRoute) {
   document.querySelector('meta[name="robots"]')?.setAttribute("content", "noindex,follow");
@@ -14,7 +14,7 @@ if (isAdminRoute) {
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     {/* 後台獨立於公開頁切換之外，方便自己管理登入與 session 狀態。 */}
-    {isAdminRoute ? <AdminApp /> : <App />}
+    {isAdminRoute ? <Suspense fallback="後台載入中…"><AdminApp /></Suspense> : <App />}
   </StrictMode>,
 );
 

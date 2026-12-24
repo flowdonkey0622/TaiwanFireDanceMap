@@ -1,3 +1,4 @@
+import { loadRows } from "./loadRows";
 import { supabase } from "../lib/supabase";
 import type { FireDanceClub } from "../types";
 
@@ -108,18 +109,17 @@ export async function getPublishedClubs(): Promise<FireDanceClub[]> {
     throw new Error("Supabase environment variables are not configured.");
   }
 
-  const { data, error } = await supabase
-    .from("clubs")
-    .select(
-      "id, school_name, club_name, county, summary, instagram_url, youtube_url",
-    )
-    .eq("status", "published")
-    .order("county", { ascending: true })
-    .order("school_name", { ascending: true });
-
-  if (error) {
-    throw error;
-  }
+  const data = await loadRows(
+    supabase
+      .from("clubs")
+      .select(
+        "id, school_name, club_name, county, summary, instagram_url, youtube_url", { count: "exact" }
+      )
+      .eq("status", "published")
+      .order("county", { ascending: true })
+      .order("school_name", { ascending: true })
+      .order("id"),
+  );
 
   return (data ?? []).map(toFireDanceClub);
 }
@@ -129,17 +129,16 @@ export async function getManagedClubs(): Promise<FireDanceClub[]> {
     throw new Error("Supabase environment variables are not configured.");
   }
 
-  const { data, error } = await supabase
-    .from("clubs")
-    .select(
-      "id, school_name, club_name, county, summary, instagram_url, youtube_url, status",
-    )
-    .order("county", { ascending: true })
-    .order("school_name", { ascending: true });
-
-  if (error) {
-    throw error;
-  }
+  const data = await loadRows(
+    supabase
+      .from("clubs")
+      .select(
+        "id, school_name, club_name, county, summary, instagram_url, youtube_url, status", { count: "exact" }
+      )
+      .order("county", { ascending: true })
+      .order("school_name", { ascending: true })
+      .order("id"),
+  );
 
   return (data ?? []).map(toFireDanceClub);
 }
@@ -161,7 +160,7 @@ export async function updateClub(id: string, input: ClubInput): Promise<void> {
     throw new Error("Supabase environment variables are not configured.");
   }
 
-  const { error } = await supabase.from("clubs").update(toClubRow(input)).eq("id", id);
+  const { error } = await supabase.from("clubs").update(toClubRow(input)).eq("id", id).select("id").single();
 
   if (error) {
     throw error;
@@ -176,7 +175,7 @@ export async function archiveClub(id: string): Promise<void> {
   const { error } = await supabase
     .from("clubs")
     .update({ status: "archived" })
-    .eq("id", id);
+    .eq("id", id).select("id").single();
 
   if (error) {
     throw error;

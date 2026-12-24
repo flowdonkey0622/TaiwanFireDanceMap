@@ -11,7 +11,7 @@
     place-content: center;
     place-items: center;
     gap: clamp(14px, 4vmin, 22px);
-    pointer-events: none;
+    pointer-events: auto;
     background: #ffb35f;
     /* The SVG staffs finish at 1075ms. */
     --title-start: 1120ms;

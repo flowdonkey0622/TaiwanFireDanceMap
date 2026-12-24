@@ -1,3 +1,4 @@
+import { useTaipeiDate } from "../hooks/useTaipeiDate";
 import { Fragment, useMemo, useState } from "react";
 import { logoUrl } from "../assets";
 import type { CalendarEventTone, FireDanceEvent } from "../types";
@@ -42,7 +43,7 @@ function toMonthKey(date: Date): string {
   return `${year}-${month}`;
 }
 
-function getEventDateKeys(event: FireDanceEvent): string[] {
+export function getEventDateKeys(event: FireDanceEvent): string[] {
   const endDate = event.endDate ?? event.date;
   const dateKeys: string[] = [];
   const currentDate = new Date(`${event.date}T12:00:00`);
@@ -80,8 +81,8 @@ type CalendarViewProps = {
 };
 
 export function CalendarView({ events }: CalendarViewProps) {
-  const today = new Date();
-  const todayKey = toDateKey(today);
+  const todayKey = useTaipeiDate();
+  const today = new Date(todayKey + "T12:00:00");
   const todayMonthKey = toMonthKey(today);
   const [activeMonthKey, setActiveMonthKey] = useState(todayMonthKey);
   const months = useMemo(() => {

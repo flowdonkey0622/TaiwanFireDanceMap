@@ -45,6 +45,12 @@ function generateSeoPages(): Plugin {
         }
       }
 
+      this.emitFile({
+        type: "asset",
+        fileName: "admin/index.html",
+        source: template.replace(seoBlock, '<title>管理後台</title><meta name="robots" content="noindex,follow">'),
+      });
+
       const locations = seoPages.map((page) => `  <url><loc>${escapeMarkup(siteUrl + page.path)}</loc></url>`);
       this.emitFile({
         type: "asset",
@@ -62,5 +68,10 @@ function generateSeoPages(): Plugin {
 
 export default defineConfig({
   base: "/",
+  build: {
+    rollupOptions: {
+      output: { manualChunks: { supabase: ["@supabase/supabase-js"] } },
+    },
+  },
   plugins: [react(), generateSeoPages()],
 });

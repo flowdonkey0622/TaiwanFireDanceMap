@@ -1,3 +1,4 @@
+import { loadRows } from "./loadRows";
 import type { TutorialPlaylist } from "../data/tutorialPlaylists";
 import { supabase } from "../lib/supabase";
 import type { ArticleLink } from "../data/articles";
@@ -240,15 +241,14 @@ export async function getContentCategories(): Promise<ContentCategory[]> {
     throw new Error("Supabase environment variables are not configured.");
   }
 
-  const { data, error } = await supabase
-    .from("content_categories")
-    .select("id, name, slug, status")
-    .order("sort_order", { ascending: true })
-    .order("name", { ascending: true });
-
-  if (error) {
-    throw error;
-  }
+  const data = await loadRows(
+    supabase
+      .from("content_categories")
+      .select("id, name, slug, status", { count: "exact" })
+      .order("sort_order", { ascending: true })
+      .order("name", { ascending: true })
+      .order("id"),
+  );
 
   return (data ?? []).map(toContentCategory);
 }
@@ -258,17 +258,16 @@ export async function getManagedLearningContents(): Promise<ManagedLearningConte
     throw new Error("Supabase environment variables are not configured.");
   }
 
-  const { data, error } = await supabase
-    .from("learning_contents")
-    .select(
-      "id, category_id, content_type, title, summary, external_url, original_url, youtube_playlist_id, thumbnail_url, web_article_slug, status, sort_order, slug, category_slug, source, published_label, tags, accent",
-    )
-    .order("sort_order", { ascending: true })
-    .order("title", { ascending: true });
-
-  if (error) {
-    throw error;
-  }
+  const data = await loadRows(
+    supabase
+      .from("learning_contents")
+      .select(
+        "id, category_id, content_type, title, summary, external_url, original_url, youtube_playlist_id, thumbnail_url, web_article_slug, status, sort_order, slug, category_slug, source, published_label, tags, accent", { count: "exact" }
+      )
+      .order("sort_order", { ascending: true })
+      .order("title", { ascending: true })
+      .order("id"),
+  );
 
   return (data ?? []).map(toManagedLearningContent);
 }
@@ -278,19 +277,18 @@ export async function getPublishedArticleLinks(): Promise<ArticleLink[]> {
     throw new Error("Supabase environment variables are not configured.");
   }
 
-  const { data, error } = await supabase
-    .from("learning_contents")
-    .select(
-      "id, slug, title, summary, external_url, original_url, web_article_slug, source, published_label, tags, accent",
-    )
-    .eq("status", "published")
-    .eq("content_type", "article_link")
-    .order("sort_order", { ascending: true })
-    .order("title", { ascending: true });
-
-  if (error) {
-    throw error;
-  }
+  const data = await loadRows(
+    supabase
+      .from("learning_contents")
+      .select(
+        "id, slug, title, summary, external_url, original_url, web_article_slug, source, published_label, tags, accent", { count: "exact" }
+      )
+      .eq("status", "published")
+      .eq("content_type", "article_link")
+      .order("sort_order", { ascending: true })
+      .order("title", { ascending: true })
+      .order("id"),
+  );
 
   return (data ?? []).map(toArticleLink).filter((article) => article !== null);
 }
@@ -342,7 +340,7 @@ export async function updateLearningContent(
   const { error } = await supabase
     .from("learning_contents")
     .update(toLearningContentRow(input))
-    .eq("id", id);
+    .eq("id", id).select("id").single();
 
   if (error) {
     throw error;
@@ -357,7 +355,7 @@ export async function archiveLearningContent(id: string): Promise<void> {
   const { error } = await supabase
     .from("learning_contents")
     .update({ status: "archived" })
-    .eq("id", id);
+    .eq("id", id).select("id").single();
 
   if (error) {
     throw error;
@@ -367,13 +365,15 @@ export async function archiveLearningContent(id: string): Promise<void> {
 
 export async function getPublishedTutorials(): Promise<TutorialPlaylist[]> {
   if (!supabase) throw new Error("尚未設定 Supabase。");
-  const { data, error } = await supabase.from("learning_contents")
-    .select("id, title, summary, youtube_playlist_id, accent")
-    .eq("status", "published")
-    .eq("content_type", "playlist")
-    .order("sort_order")
-    .order("title");
-  if (error) throw error;
+  const data = await loadRows(
+    supabase.from("learning_contents")
+      .select("id, title, summary, youtube_playlist_id, accent", { count: "exact" })
+      .eq("status", "published")
+      .eq("content_type", "playlist")
+      .order("sort_order")
+      .order("title")
+      .order("id"),
+  );
   return (data ?? []).flatMap(row => {
     const playlistId = row.youtube_playlist_id?.trim();
     if (!playlistId || !/^[A-Za-z0-9_-]+$/.test(playlistId)) return [];

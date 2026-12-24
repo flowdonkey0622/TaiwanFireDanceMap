@@ -1,3 +1,4 @@
+import { useTaipeiDate } from "../hooks/useTaipeiDate";
 import { useMemo, useState } from "react";
 import { CountyPopup } from "../components/CountyPopup";
 import { OnlineActivities } from "../components/OnlineActivities";
@@ -5,19 +6,11 @@ import { TaiwanMap } from "../components/TaiwanMap";
 import { usePublishedEvents } from "../hooks/usePublishedEvents";
 import type { EventDateFilter, FireDanceEvent } from "../types";
 
-function getTodayDateKey(): string {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-function filterEventsByDate(
+export function filterEventsByDate(
   events: FireDanceEvent[],
   eventDateFilter: EventDateFilter,
+  todayDateKey: string,
 ): FireDanceEvent[] {
-  const todayDateKey = getTodayDateKey();
 
   return events.filter((event) => {
     if (eventDateFilter === "active") {
@@ -38,9 +31,10 @@ export function MapPage() {
   const [eventDateFilter, setEventDateFilter] =
     useState<EventDateFilter>("active");
   const { events, eventsLoadState, eventsErrorMessage } = usePublishedEvents();
+  const today = useTaipeiDate();
   const filteredEvents = useMemo(
-    () => filterEventsByDate(events, eventDateFilter),
-    [eventDateFilter, events],
+    () => filterEventsByDate(events, eventDateFilter, today),
+    [eventDateFilter, events, today],
   );
 
   // 地圖元件只需要各縣市活動數；縣市彈窗則使用完整篩選後活動清單。

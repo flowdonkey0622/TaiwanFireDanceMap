@@ -1,3 +1,4 @@
+import { useTaipeiDate } from "../hooks/useTaipeiDate";
 import { useEffect, useMemo, useState } from "react";
 import {
   onlineActivities as staticOnlineActivities,
@@ -8,7 +9,7 @@ import { getPublishedOnlineActivities } from "../services/onlineActivities";
 
 type OnlineActivityDateFilter = "active" | "all" | "past";
 
-function getActivityEndDate(period?: string): Date | null {
+function getActivityEndDate(period: string | undefined, todayKey: string): Date | null {
   if (!period) {
     return null;
   }
@@ -23,7 +24,7 @@ function getActivityEndDate(period?: string): Date | null {
   }
 
   const [, yearText, monthText, dayText] = endDate;
-  const year = yearText ? Number(yearText) : new Date().getFullYear();
+  const year = yearText ? Number(yearText) : Number(todayKey.slice(0, 4));
   const month = Number(monthText);
   const day = Number(dayText);
   const date = new Date(year, month - 1, day);
@@ -33,22 +34,24 @@ function getActivityEndDate(period?: string): Date | null {
     : null;
 }
 
-function isActivityExpired(activity: OnlineActivity): boolean {
-  const endDate = getActivityEndDate(activity.period);
+function isActivityExpired(activity: OnlineActivity, todayKey: string): boolean {
+  const endDate = getActivityEndDate(activity.period, todayKey);
 
   if (!endDate) {
     return false;
   }
 
-  const today = new Date();
+  const today = new Date(todayKey + "T00:00:00");
   today.setHours(0, 0, 0, 0);
   return endDate < today;
 }
 
 export function OnlineActivities() {
   const [onlineActivities, setOnlineActivities] = useState<OnlineActivity[]>(
-    staticOnlineActivities,
+    isSupabaseConfigured ? [] : staticOnlineActivities,
   );
+  const today = useTaipeiDate();
+  const [state, setState] = useState(isSupabaseConfigured ? "loading" : "ready");
   const [dateFilter, setDateFilter] = useState<OnlineActivityDateFilter>("active");
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -56,7 +59,7 @@ export function OnlineActivities() {
     let isMounted = true;
 
     async function loadOnlineActivities() {
-      if (!isSupabaseConfigured) {
+      if (state !== "loading") {
         return;
       }
 
@@ -64,9 +67,11 @@ export function OnlineActivities() {
         const nextActivities = await getPublishedOnlineActivities();
         if (isMounted) {
           setOnlineActivities(nextActivities);
+          setState("ready");
         }
       } catch (error) {
         console.error(error);
+        if (isMounted) setState("error");
       }
     }
 
@@ -75,13 +80,13 @@ export function OnlineActivities() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [state]);
 
   const filteredActivities = useMemo(() => {
     const normalizedSearchTerm = searchTerm.trim().toLocaleLowerCase();
 
     return onlineActivities.filter((activity) => {
-      const isExpired = isActivityExpired(activity);
+      const isExpired = isActivityExpired(activity, today);
       const matchesDateFilter =
         dateFilter === "all" ||
         (dateFilter === "past" ? isExpired : !isExpired);
@@ -95,7 +100,7 @@ export function OnlineActivities() {
 
       return matchesDateFilter && matchesSearch;
     });
-  }, [dateFilter, onlineActivities, searchTerm]);
+  }, [dateFilter, onlineActivities, searchTerm, today]);
 
   return (
     <section className="online-section" aria-labelledby="online-title">
@@ -167,7 +172,9 @@ export function OnlineActivities() {
           </article>
         ))}
       </div>
-      {filteredActivities.length === 0 ? (
+      {state === "loading" ? <p role="status">正在載入網路活動…</p> : state === "error" ? (
+        <p role="alert">網路活動讀取失敗。<button onClick={() => setState("loading")}>重新載入</button></p>
+      ) : filteredActivities.length === 0 ? (
         <p className="empty-state">沒有符合篩選條件的網路活動。</p>
       ) : null}
     </section>

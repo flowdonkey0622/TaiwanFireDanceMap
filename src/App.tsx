@@ -1,15 +1,16 @@
-import { LaunchScreen } from "./components/LaunchScreen";
+import { LaunchScreen, shouldLaunch } from "./components/LaunchScreen";
 import InstallApp from "./components/InstallApp";
-import { VideosPage } from "./pages/VideosPage";
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { logoUrl } from "./assets";
 import { getSeoPage, siteUrl } from "./seo";
-import { ArticleDetailPage } from "./pages/ArticleDetailPage";
-import { ArticlesPage } from "./pages/ArticlesPage";
-import { CalendarPage } from "./pages/CalendarPage";
-import { ClubsPage } from "./pages/ClubsPage";
 import { MapPage } from "./pages/MapPage";
-import { TutorialsPage } from "./pages/TutorialsPage";
+
+const VideosPage = lazy(async () => ({ default: (await import("./pages/VideosPage")).VideosPage }));
+const ArticleDetailPage = lazy(async () => ({ default: (await import("./pages/ArticleDetailPage")).ArticleDetailPage }));
+const ArticlesPage = lazy(async () => ({ default: (await import("./pages/ArticlesPage")).ArticlesPage }));
+const CalendarPage = lazy(async () => ({ default: (await import("./pages/CalendarPage")).CalendarPage }));
+const ClubsPage = lazy(async () => ({ default: (await import("./pages/ClubsPage")).ClubsPage }));
+const TutorialsPage = lazy(async () => ({ default: (await import("./pages/TutorialsPage")).TutorialsPage }));
 
 type PublicRoute = "map" | "videos" | "calendar" | "tutorials" | "clubs" | "articles";
 
@@ -82,10 +83,6 @@ function getArticleSlugFromPath(routePath: string) {
   }
 }
 
-function getPublicRouteFromLocation(): PublicRoute {
-  return getPublicRouteFromPath(getRoutePathFromLocation());
-}
-
 function getRouteHref(path: string) {
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
   return path === "/" ? import.meta.env.BASE_URL : `${basePath}${path}/`;
@@ -130,8 +127,9 @@ function PublicPage({ articleSlug, route }: { articleSlug: string | null; route:
 
 function App() {
   const copyrightYear = new Date().getFullYear();
-  const [activeRoute, setActiveRoute] = useState(getPublicRouteFromLocation);
   const [activeRoutePath, setActiveRoutePath] = useState(getRoutePathFromLocation);
+  const [launching, setLaunching] = useState(() => activeRoutePath === "/" && shouldLaunch());
+  const activeRoute = getPublicRouteFromPath(activeRoutePath);
   const activeArticleSlug = useMemo(
     () => getArticleSlugFromPath(activeRoutePath),
     [activeRoutePath],
@@ -160,7 +158,6 @@ function App() {
 
     function handlePopState() {
       setActiveRoutePath(getRoutePathFromLocation());
-      setActiveRoute(getPublicRouteFromLocation());
     }
 
     window.addEventListener("popstate", handlePopState);
@@ -173,8 +170,8 @@ function App() {
 
   return (
     <main className="app-shell">
-      <LaunchScreen />
-      <section className="map-section">
+      {launching && <LaunchScreen finish={setLaunching} />}
+      <section className="map-section" inert={launching}>
         <div className="intro">
           <InstallApp />
           <div className="site-brand">
@@ -210,7 +207,6 @@ function App() {
                 event.preventDefault();
                 window.history.pushState(null, "", getRouteHref(item.path));
                 setActiveRoutePath(item.path);
-                setActiveRoute(item.route);
               }}
             >
               {item.label}
@@ -219,10 +215,12 @@ function App() {
         </nav>
 
         <section aria-label={activeNavItem.label}>
-          <PublicPage articleSlug={activeArticleSlug} route={activeRoute} />
+          <Suspense fallback={<p role="status">載入中…</p>}>
+            <PublicPage articleSlug={activeArticleSlug} route={activeRoute} />
+          </Suspense>
         </section>
       </section>
-      <footer className="site-footer">
+      <footer className="site-footer" inert={launching}>
         <div className="site-footer__links" aria-label="Fire & Flow Donkey 社群連結">
           <a href="https://discord.gg/sDPXt8kupS" target="_blank" rel="noreferrer">
             Discord
