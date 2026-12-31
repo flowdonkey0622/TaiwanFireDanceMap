@@ -15,10 +15,10 @@ export const eventTypeLabels: Record<EventType, string> = {
 };
 
 export const calendarToneLabels: Record<CalendarEventTone, string> = {
-  blue: "藍色",
-  red: "紅色",
-  orange: "橘色",
-  purple: "紫色",
+  blue: "北區（藍色）",
+  red: "中區（紅色）",
+  orange: "南區（橘色）",
+  purple: "東區（紫色）",
 };
 
 export type ManagedEvent = FireDanceEvent & {

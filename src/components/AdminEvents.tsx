@@ -482,7 +482,7 @@ export function AdminEvents({ editor }: { editor: AdminEditor }) {
                 })
               }
             >
-              <option value="">預設藍色</option>
+              <option value="">預設（藍色）</option>
               {Object.entries(calendarToneLabels).map(([value, label]) => (
                 <option value={value} key={value}>
                   {label}
