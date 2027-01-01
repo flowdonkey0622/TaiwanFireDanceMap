@@ -497,6 +497,11 @@ h1 {
   line-height: 1.7;
 }
 
+.online-card h3 + p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .online-card__period {
   margin: 0;
   color: #9b351f;

@@ -1,3 +1,4 @@
+import { ActivityPeriod } from "./ActivityPeriod";
 import type { AdminEditor } from "../hooks/useAdminEditor";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import {
@@ -218,15 +219,13 @@ export function AdminOnlineActivities({ editor }: { editor: AdminEditor }) {
               required
             />
           </label>
-          <label>
-            期間
-            <input
-              value={formState.period}
-              onChange={(event) =>
-                setFormState({ ...formState, period: event.target.value })
-              }
-            />
-          </label>
+          <ActivityPeriod
+            value={formState.period}
+            onChange={(period) => {
+              editor.markDirty();
+              setFormState({ ...formState, period });
+            }}
+          />
           <label>
             主要連結文字
             <input
